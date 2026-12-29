@@ -1,0 +1,76 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { categories, projects, services } from '../../lib/content';
+import { copy, sentence } from './_copy';
+
+export function getStaticPaths() {
+  return services.flatMap((s) => [
+    { params: { slug: s.slug }, props: { service: s, to: null } },
+    // Old short addresses such as /services/web-dev
+    ...s.aliases.map((a: string) => ({ params: { slug: a }, props: { service: s, to: s.route } })),
+  ]);
+}
+const { service, to } = Astro.props;
+if (to) return Astro.redirect(to, 301);
+
+const text = copy[service.slug];
+const title = sentence(service.title);
+const category = categories.find((c: any) => c.items.includes(service));
+const others = category.items.filter((s: any) => s !== service);
+const work = (text.projects ?? []).map((slug) => projects.find((p) => p.slug === slug));
+---
+<Base title={title} description={text.summary}>
+  <header class="page-head wrap">
+    <h1>{title}</h1>
+    <p class="lead">{text.lead}</p>
+  </header>
+
+  <section class="wrap split deliver">
+    <h2>What we deliver</h2>
+    <div>
+      <p class="body">{text.body}</p>
+      <ul class="ticks">{service.capabilities.map((c: string) => <li>{c}</li>)}</ul>
+      {text.tools && <div class="tools"><h3>Tools and technologies</h3><p class="muted">{text.tools}</p></div>}
+    </div>
+  </section>
+
+  {work.length > 0 && (
+    <section class="wrap split work">
+      <h2>Related work</h2>
+      <div class="grid grid-2">{work.map((p) => <ProjectCard project={p} title={p.title.replace(' - ', ': ')} />)}</div>
+    </section>
+  )}
+
+  <section class="band-mist more">
+    <div class="wrap split">
+      <h2>More in {sentence(category.title).replace(/^[A-Z](?=[a-z])/, (l: string) => l.toLowerCase())}</h2>
+      <div>
+        <ul>
+          {others.map((s: any) => (
+            <li><h3><a href={s.route}>{sentence(s.title)}</a></h3><p class="muted">{copy[s.slug].summary}</p></li>
+          ))}
+        </ul>
+        <a class="link" href="/services">All services</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  h1 { max-width: 18ch; }
+  h2 { font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem); }
+  .deliver, .work { padding-block: clamp(2.5rem, 5vw, 4.5rem); border-top: 1px solid var(--line); }
+  .deliver { padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+  .work { padding-bottom: var(--band); }
+  .work .grid { row-gap: 2.5rem; }
+  .body { font-size: var(--t-lead); line-height: 1.55; max-width: 42rem; }
+  .ticks { margin-top: 2rem; max-width: 42rem; }
+  .tools { margin-top: 2.5rem; }
+  .tools h3 { font-size: 1.0625rem; font-stretch: 100%; letter-spacing: 0; }
+  .tools p { margin-top: .35rem; }
+  .more { padding-block: clamp(3.5rem, 7vw, 6rem); }
+  .more li { padding-bottom: 1.5rem; margin-bottom: 1.5rem; border-bottom: 1px solid #cdd5e2; }
+  .more li p { margin-top: .35rem; max-width: 40rem; }
+  .more li a { text-decoration: underline transparent; text-decoration-thickness: 1.5px; text-underline-offset: .22em; transition: text-decoration-color .15s; }
+  .more li a:hover { color: var(--navy); text-decoration-color: currentColor; }
+</style>

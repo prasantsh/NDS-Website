@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+const { doc, description, other } = Astro.props;
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+/** The text exactly as supplied, with its listed links applied. */
+const linked = (b: any, text: string) =>
+  (b.links ?? []).reduce((out: string, l: any) => out.replace(esc(l.text), () => `<a href="${esc(l.href ?? l.to)}">${esc(l.text)}</a>`), esc(text));
+const blocks = [{ intro: true, blocks: doc.intro }, ...doc.sections];
+---
+<Base title={doc.title} description={description} closing={false}>
+  <header class="page-head wrap">
+    <h1>{doc.title}</h1>
+    <p class="lead">{doc.organization}<br />Last Updated: {doc.lastUpdated}</p>
+  </header>
+  <div class="wrap split">
+    <nav aria-labelledby="contents">
+      <h2 id="contents">Contents</h2>
+      <ol>{doc.sections.map((s: any) => <li><a href={`#section-${s.number}`}>{s.title}</a></li>)}</ol>
+    </nav>
+    <div class="prose">
+      {blocks.map((s: any) => <>
+        {!s.intro && <h2 id={`section-${s.number}`}>{s.number}. {s.title}</h2>}
+        {s.blocks.map((b: any) => {
+          if (b.type === 'ul') return <ul>{b.items.map((t: string) => <li set:html={linked(b, t)} />)}</ul>;
+          if (b.type === 'ol') return <ol>{b.items.map((t: string) => <li set:html={linked(b, t)} />)}</ol>;
+          if (b.type === 'contact') return <p set:html={b.lines.map((t: string) => linked(b, t)).join('<br>')} />;
+          if (b.type === 'p') return <p set:html={linked(b, b.text)} />;
+          throw new Error(`Unknown legal block: ${b.type}`);
+        })}
+      </>)}
+      <p class="other"><a href={other.to}>{other.label}</a></p>
+    </div>
+  </div>
+</Base>
+<style>
+  .split { padding-bottom: var(--band); }
+  nav h2 { font-size: 1.0625rem; letter-spacing: 0; }
+  nav ol { list-style: decimal; padding-left: 1.6rem; margin-top: 1rem; font-size: var(--t-sm); line-height: 1.45; color: var(--slate); }
+  nav li { padding-block: .3rem; }
+  nav a { text-decoration: underline transparent; text-underline-offset: .25em; }
+  nav a:hover { color: var(--navy); text-decoration-color: currentColor; }
+  @media (max-width: 899px) { nav { padding-bottom: 2rem; border-bottom: 1px solid var(--line); } }
+  @media (min-width: 900px) { nav { position: sticky; top: calc(var(--head) + 32px); align-self: start; max-width: 19rem; max-height: calc(100vh - var(--head) - 64px); overflow-y: auto; } }
+  .other { margin-top: 3rem !important; }
+</style>

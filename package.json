@@ -1,0 +1,20 @@
+{
+  "name": "nds-website",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "renders": "node scripts/renders.mjs && node scripts/hero-poster.mjs",
+    "check": "node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/mona-sans": "^6.0.1",
+    "@types/three": "^0.188.0",
+    "astro": "^7.4.1",
+    "three": "^0.188.0"
+  }
+}

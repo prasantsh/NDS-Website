@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroScene from '../components/HeroScene.astro';
+import { site, categories, image, sentence } from '../lib/content';
+const clients = site.home.clients.items as any[];
+const team = image('/assets/nds-warriors-D4meJGq_.webp');
+---
+<Base>
+  <script is:inline slot="head">
+    (function (r) {
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return r.add('is-home');
+      r.add('is-home', 'motion', 'over-scene');
+      try { if (!sessionStorage.getItem('intro') && scrollY < 10 && !location.hash) r.add('intro-on'); } catch (e) {}
+    })(document.documentElement.classList);
+  </script>
+  <HeroScene />
+
+  <section class="clients wrap" aria-labelledby="clients">
+    <h2 id="clients">Companies we have built for</h2>
+    <ul>{clients.map((c) => { const i = image(c.logo); return <li><a href={c.url} rel="noopener"><img src={i.file} width={i.width} height={i.height} alt={c.name} loading="lazy" style={c.logoFilter ? `filter:${c.logoFilter}` : undefined} /></a></li>; })}</ul>
+  </section>
+
+  <section class="band band-mist">
+    <div class="wrap">
+      <div class="section-head"><h2>Every layer, in-house</h2><p class="lead">Bring us a whole product or the one part your team is missing.</p></div>
+      <div class="services">
+        {categories.map((c: any) => (
+          <div class="row"><h3><a href={`/services#${c.id}`}>{sentence(c.title)}</a></h3><ul>{c.items.map((s: any) => <li><a href={s.route}>{sentence(s.title)}</a></li>)}</ul></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="team">
+    <img src={team.file} width={team.width} height={team.height} alt="The Nepal Digital Systems team in Lalitpur" loading="lazy" />
+    <div class="wrap split">
+      <h2>The people doing the work</h2>
+      <div>
+        <p class="lead">You talk directly to the engineers who design the board, write the firmware and ship the app, so fewer things get lost between agencies.</p>
+        <dl>{site.stats.slice(1).map((s: any) => <div><dt>{sentence(s.label)}</dt><dd>{s.value}</dd></div>)}</dl>
+        <a class="link" href="/about">Meet the team</a>
+      </div>
+    </div>
+  </section>
+</Base>
+<style>
+  .clients { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
+  .clients h2 { font-size: 1.0625rem; font-stretch: 100%; letter-spacing: 0; color: var(--slate); font-weight: 500; }
+  .clients ul { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 2.5rem; align-items: center; margin-top: 1.75rem; }
+  .clients img { width: auto; height: auto; max-height: 40px; max-width: min(100%, 128px); object-fit: contain; filter: grayscale(1); mix-blend-mode: multiply; }
+  @media (min-width: 960px) { .clients ul { grid-template-columns: repeat(9, auto); justify-content: space-between; gap: 1.5rem; } .clients img { max-width: 96px; } }
+  .row { display: grid; gap: .75rem var(--gap); padding-block: 1.6rem; border-top: 1px solid #cdd5e2; }
+  @media (min-width: 800px) { .row { grid-template-columns: 4fr 8fr; } }
+  .row ul { display: flex; flex-wrap: wrap; gap: .5rem 2rem; }
+  .row a { text-decoration: underline transparent; text-underline-offset: .25em; transition: text-decoration-color .15s; }
+  .row li a { color: var(--slate); }
+  .row a:hover { color: var(--navy); text-decoration-color: currentColor; }
+  .team > img { width: 100%; max-height: 78vh; object-fit: cover; object-position: 50% 30%; }
+  .team .wrap { padding-block: clamp(3rem, 6vw, 5rem) var(--band); }
+  dl { display: flex; flex-wrap: wrap; gap: 1.5rem 3.5rem; margin: 2.25rem 0; }
+  dl div { display: flex; flex-direction: column-reverse; }
+  dt { color: var(--slate); font-size: var(--t-sm); }
+  dd { font-size: 2.25rem; font-weight: 560; font-stretch: 110%; line-height: 1.2; color: var(--navy); }
+</style>

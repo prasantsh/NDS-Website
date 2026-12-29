@@ -1,0 +1,524 @@
+{
+  "policies": {
+    "slug": "policies",
+    "route": "/policies",
+    "title": "Privacy Policy",
+    "subtitle": "Nepal Digital Systems Pvt. Ltd. - Last Updated: March 27, 2025",
+    "organization": "Nepal Digital Systems Pvt. Ltd.",
+    "lastUpdated": "March 27, 2025",
+    "intro": [
+      {
+        "type": "p",
+        "text": "Nepal Digital Systems Pvt. Ltd. (\"NDS\", \"we\", \"our\", or \"us\") is committed to protecting the privacy and confidentiality of all individuals and organizations who interact with our website and services. This Privacy Policy describes how we collect, use, store, and protect your information, and outlines your rights as a user or client."
+      },
+      {
+        "type": "p",
+        "text": "By using our website or engaging our services, you consent to the practices described in this Policy."
+      }
+    ],
+    "sections": [
+      {
+        "number": 1,
+        "title": "Information We Collect",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "When you interact with our website or engage our services, we may collect the following:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Personal Identification Information - Name, email address, phone number, company name, and job title.",
+              "Business Information - Project requirements, technical specifications, and communications shared during service engagement.",
+              "Technical Data - IP address, browser type, device information, and website usage data collected through cookies or analytics tools.",
+              "Contractual Data - Information shared as part of service agreements, proposals, or project deliverables."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "We collect only the information necessary to deliver our services and do not engage in excessive or indiscriminate data collection."
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "How We Use Your Information",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We use the information we collect solely for the following purposes:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "To respond to inquiries and provide the services you have requested",
+              "To manage ongoing client relationships and project communications",
+              "To send relevant updates, proposals, or service-related communications you have consented to",
+              "To improve our website and the quality of our service offerings",
+              "To comply with applicable legal and regulatory obligations under Nepali law"
+            ]
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "What We Will Never Do With Your Data",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Nepal Digital Systems makes the following firm and unconditional commitments regarding your data:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "We will never sell your personal or business data to any third party, under any circumstances.",
+              "We will never publish, share, or disclose your information to unauthorized parties without your explicit written consent.",
+              "We will never use your data for advertising or third-party marketing purposes.",
+              "We will never transfer your data to overseas data brokers or foreign entities outside the scope of delivering our services.",
+              "We will never use your data in a manner inconsistent with the purpose for which it was originally collected."
+            ]
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Data Storage and Security",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We take reasonable and appropriate technical and organizational measures to protect your data:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "All data is stored securely using industry-standard encryption and access controls.",
+              "Access to client data is restricted strictly to authorized NDS personnel directly involved in project delivery.",
+              "We maintain internal data handling protocols to prevent unauthorized access, loss, alteration, or misuse.",
+              "In the event of a data breach that affects your personal information, we will notify affected parties promptly in accordance with applicable Nepali law."
+            ]
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Cookies and Website Tracking",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Our website may use cookies to improve your browsing experience and gather aggregate, anonymized analytics data. You may disable cookies at any time through your browser settings without affecting your ability to access the site. We do not use cookies to track individuals across third-party websites or to build personal profiles."
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Third-Party Services",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We may engage trusted third-party tools or platforms - such as cloud hosting providers or analytics services - in the course of operating our business. Such third parties are carefully selected and are bound by their own privacy policies. We do not permit any third party to use your data for any purpose beyond the specific service they are engaged to provide on our behalf."
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Data Retention",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We retain your data only for as long as is necessary to fulfil the purpose for which it was collected, or as required under applicable Nepali law. Upon your written request, we will delete or anonymize your personal data, subject to any outstanding legal or contractual retention obligations."
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "title": "Your Rights",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "You have the following rights with respect to your personal data:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Right to Access - Request a copy of the personal data we hold about you.",
+              "Right to Correction - Request correction of any inaccurate or incomplete data.",
+              "Right to Deletion - Request deletion of your personal data, subject to legal obligations.",
+              "Right to Withdraw Consent - Withdraw your consent for communications or data processing at any time.",
+              "Right to Complaint - Lodge a complaint with the relevant authority if you believe your data has been mishandled."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "To exercise any of these rights, please contact us at: email@nepaldigital.systems",
+            "links": [
+              {
+                "text": "email@nepaldigital.systems",
+                "href": "mailto:email@nepaldigital.systems"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "title": "Legal Compliance",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "This Privacy Policy is governed by and complies with the applicable laws of Nepal, including:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "The Individual Privacy Act, 2075 (2018) - Guarantees every individual's right to privacy and prohibits unauthorized collection, processing, or disclosure of personal information.",
+              "The Electronic Transactions Act, 2063 (2006) - Governs electronic communications, digital records, and cybersecurity obligations in Nepal.",
+              "The Consumer Protection Act, 2075 (2018) - Protects the rights and interests of consumers engaging with service providers.",
+              "The National Cyber Security Policy, 2080 (2023) - Guides our information security practices and digital data protection standards."
+            ]
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "title": "Changes to This Policy",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "We reserve the right to update this Privacy Policy at any time. Changes will be published on this page with a revised \"Last Updated\" date. Continued use of our website or services after such changes constitutes your acceptance of the updated Policy."
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "title": "Contact Us",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "For any questions, concerns, or requests related to this Privacy Policy, please reach out to:"
+          },
+          {
+            "type": "contact",
+            "lines": [
+              "Nepal Digital Systems Pvt. Ltd.",
+              "Patandhoka Road, Lalitpur - 10,",
+              "Pulchowk, Kathmandu, Nepal",
+              "+977 01-5911134 | +977 9851280029",
+              "email@nepaldigital.systems"
+            ],
+            "links": [
+              {
+                "text": "+977 01-5911134",
+                "href": "tel:+977015911134"
+              },
+              {
+                "text": "+977 9851280029",
+                "href": "tel:+9779851280029"
+              },
+              {
+                "text": "email@nepaldigital.systems",
+                "href": "mailto:email@nepaldigital.systems"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "footer": {
+      "copyright": "© 2025 Nepal Digital Systems Pvt. Ltd. All rights reserved.",
+      "link": {
+        "text": "View Terms & Conditions →",
+        "to": "/terms"
+      }
+    }
+  },
+  "terms": {
+    "slug": "terms",
+    "route": "/terms",
+    "title": "Terms & Conditions",
+    "subtitle": "Nepal Digital Systems Pvt. Ltd. - Last Updated: March 27, 2025",
+    "organization": "Nepal Digital Systems Pvt. Ltd.",
+    "lastUpdated": "March 27, 2025",
+    "intro": [
+      {
+        "type": "p",
+        "text": "These Terms and Conditions (\"Terms\") govern your use of the Nepal Digital Systems Pvt. Ltd. website located at https://nepaldigital.systems and your engagement with our services. By accessing our website or entering into a service agreement with NDS, you acknowledge that you have read, understood, and agreed to be bound by these Terms.",
+        "links": [
+          {
+            "text": "https://nepaldigital.systems",
+            "href": "https://nepaldigital.systems"
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If you do not agree with any part of these Terms, please discontinue use of our website and services."
+      }
+    ],
+    "sections": [
+      {
+        "number": 1,
+        "title": "About Nepal Digital Systems",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Nepal Digital Systems Pvt. Ltd. (NDS) is a privately held technology company registered under the laws of Nepal, specializing in IoT product development, embedded systems engineering, firmware development, hardware design, and cloud integration services. We serve clients across Nepal and globally, delivering end-to-end engineering solutions."
+          }
+        ]
+      },
+      {
+        "number": 2,
+        "title": "Use of Website",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "You agree to use this website only for lawful purposes and in a manner consistent with applicable laws and regulations. You must not:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Use the website in any way that violates local, national, or international laws or regulations",
+              "Transmit unsolicited, unauthorized, or harmful communications of any kind",
+              "Attempt to gain unauthorized access to any part of our website, servers, or infrastructure",
+              "Introduce malware, viruses, or any other malicious code into our systems",
+              "Reproduce, copy, distribute, or exploit any content from this website without prior written permission from NDS",
+              "Engage in any conduct that restricts or inhibits the use or enjoyment of this website by others"
+            ]
+          },
+          {
+            "type": "p",
+            "text": "NDS reserves the right to restrict or terminate access to the website for any user found in violation of these Terms."
+          }
+        ]
+      },
+      {
+        "number": 3,
+        "title": "Intellectual Property",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "All content on this website - including but not limited to text, graphics, logos, product designs, firmware code, documentation, and branding - is the sole intellectual property of Nepal Digital Systems Pvt. Ltd. and is protected under applicable Nepali and international intellectual property laws."
+          },
+          {
+            "type": "p",
+            "text": "Unauthorized use, reproduction, modification, or distribution of our intellectual property is strictly prohibited and may result in civil or criminal legal action."
+          },
+          {
+            "type": "p",
+            "text": "Ownership of project-specific deliverables, source code, and design files is governed by the terms of the individual service agreement executed between NDS and the client. In the absence of a written agreement, all intellectual property rights remain with Nepal Digital Systems Pvt. Ltd."
+          }
+        ]
+      },
+      {
+        "number": 4,
+        "title": "Service Engagements",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "All service engagements with Nepal Digital Systems are subject to a separate written agreement or Statement of Work (SOW) signed by both parties. These Terms serve as the overarching legal framework for all engagements. In the event of a conflict between these Terms and a signed service agreement, the signed service agreement shall take precedence."
+          },
+          {
+            "type": "p",
+            "text": "NDS reserves the right to accept or decline any project engagement at its sole discretion without providing a reason."
+          }
+        ]
+      },
+      {
+        "number": 5,
+        "title": "Confidentiality",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "NDS treats all client information, project briefs, technical specifications, business data, and communications as strictly confidential. We will not disclose any client information to third parties without explicit written consent, except where required by Nepali law or a competent legal authority."
+          },
+          {
+            "type": "p",
+            "text": "Clients are similarly expected to treat any proprietary information, internal methodologies, processes, or documentation shared by NDS as confidential and must not disclose such information to third parties without prior written consent from NDS."
+          }
+        ]
+      },
+      {
+        "number": 6,
+        "title": "Payment Terms",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Unless otherwise specified in a written service agreement:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Invoices are due within the timeline agreed upon in the relevant engagement contract.",
+              "NDS reserves the right to suspend work in the event of overdue payments.",
+              "All fees are quoted and payable in the currency specified in the service agreement.",
+              "Taxes applicable under Nepali law, including VAT where applicable, will be added to invoices as required."
+            ]
+          }
+        ]
+      },
+      {
+        "number": 7,
+        "title": "Limitation of Liability",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "To the maximum extent permitted by applicable Nepali law, Nepal Digital Systems shall not be liable for:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "Any indirect, incidental, consequential, or punitive damages arising from the use of our website or services",
+              "Any loss of data, revenue, profit, or business opportunity not directly and provably caused by NDS's negligence",
+              "Any disruptions caused by third-party services, internet infrastructure failures, or circumstances beyond our reasonable control (force majeure)"
+            ]
+          },
+          {
+            "type": "p",
+            "text": "NDS's total aggregate liability in connection with any service engagement shall not exceed the total fees paid by the client for the specific service in dispute."
+          }
+        ]
+      },
+      {
+        "number": 8,
+        "title": "Compliance with Nepali Labor Law",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Nepal Digital Systems operates in full compliance with the Labour Act, 2074 (2017) of Nepal, which governs employment terms, worker rights, workplace safety, minimum wages, working hours, and fair labor practices. We uphold the dignity, rights, and welfare of all our employees and contractors and do not engage in any practice that contravenes Nepali labor law."
+          },
+          {
+            "type": "ul",
+            "items": [
+              "All NDS employees are engaged under lawful employment contracts.",
+              "We comply with provisions on working hours, leave entitlements, and social security contributions as mandated by law.",
+              "Clients engaging NDS may be assured that services are delivered by a professionally employed and fairly compensated engineering team."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "Any sub-contracting arrangements, where applicable, are managed in accordance with the same labor standards."
+          }
+        ]
+      },
+      {
+        "number": 9,
+        "title": "Compliance with Cyber and Communication Laws",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "NDS operates in strict compliance with the following Nepali laws and policies governing digital, electronic, and communication activities:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "The Electronic Transactions Act, 2063 (2006) - Governing the legal validity of electronic contracts, digital communications, electronic records, and cybersecurity obligations in Nepal.",
+              "The Telecommunications Act, 2053 (1997) - Governing the use of electronic communication services and communication infrastructure.",
+              "The National Cyber Security Policy, 2080 (2023) - Guiding our practices on information security, cyber risk management, and digital infrastructure protection.",
+              "The Individual Privacy Act, 2075 (2018) - Governing the lawful processing and protection of personal data in Nepal."
+            ]
+          },
+          {
+            "type": "p",
+            "text": "NDS does not engage in, facilitate, or condone any activity constituting a cybercrime under Nepali law, including unauthorized access to systems, digital fraud, impersonation, or misuse of electronic communications. Any suspected cybercrime or breach will be reported to the relevant authorities as required by law."
+          }
+        ]
+      },
+      {
+        "number": 10,
+        "title": "Disclaimer of Warranties",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Our website and informational content are provided on an \"as is\" and \"as available\" basis. While we make every effort to ensure accuracy and currency of information:"
+          },
+          {
+            "type": "ul",
+            "items": [
+              "NDS does not warrant that the website will be uninterrupted, error-free, or secure at all times.",
+              "NDS does not warrant that any information on the website is always complete, accurate, or up to date.",
+              "We reserve the right to update, modify, or remove content at any time without prior notice."
+            ]
+          }
+        ]
+      },
+      {
+        "number": 11,
+        "title": "Third-Party Links",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Our website may contain links to third-party websites for reference or convenience. NDS is not responsible for the content, privacy practices, or accuracy of any third-party websites. The inclusion of any link does not imply endorsement by NDS."
+          }
+        ]
+      },
+      {
+        "number": 12,
+        "title": "Governing Law and Dispute Resolution",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "These Terms shall be governed by and construed in accordance with the laws of Nepal. Any dispute, claim, or controversy arising out of or in connection with these Terms or the use of our services shall be handled as follows:"
+          },
+          {
+            "type": "ol",
+            "items": [
+              "Negotiation - Both parties shall first attempt to resolve the dispute through good-faith negotiation within 30 days of the dispute arising.",
+              "Mediation - If negotiation fails, the parties may seek mediation through a mutually agreed mediator.",
+              "Legal Proceedings - If mediation is unsuccessful, the dispute shall be submitted to the competent courts of Lalitpur District, Bagmati Province, Nepal, which shall have exclusive jurisdiction."
+            ]
+          }
+        ]
+      },
+      {
+        "number": 13,
+        "title": "Changes to These Terms",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "Nepal Digital Systems reserves the right to revise these Terms and Conditions at any time. Updated Terms will be published on this page with a revised \"Last Updated\" date. Your continued use of the website or our services following any changes constitutes your acceptance of the revised Terms. We encourage you to review this page periodically."
+          }
+        ]
+      },
+      {
+        "number": 14,
+        "title": "Contact Us",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "For any questions, concerns, or formal notices related to these Terms and Conditions, please contact:"
+          },
+          {
+            "type": "contact",
+            "lines": [
+              "Nepal Digital Systems Pvt. Ltd.",
+              "Patandhoka Road, Lalitpur - 10,",
+              "Pulchowk, Kathmandu, Nepal",
+              "+977 01-5911134 | +977 9851280029",
+              "email@nepaldigital.systems"
+            ],
+            "links": [
+              {
+                "text": "+977 01-5911134",
+                "href": "tel:+977015911134"
+              },
+              {
+                "text": "+977 9851280029",
+                "href": "tel:+9779851280029"
+              },
+              {
+                "text": "email@nepaldigital.systems",
+                "href": "mailto:email@nepaldigital.systems"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "footer": {
+      "copyright": "© 2025 Nepal Digital Systems Pvt. Ltd. All rights reserved.",
+      "link": {
+        "text": "View Privacy Policy →",
+        "to": "/policies"
+      }
+    }
+  }
+}

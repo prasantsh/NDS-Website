@@ -1,0 +1,186 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, contact } from '../lib/content';
+const jobApi = site.forms.jobs.detail.match(/https:\S+(?=:id)/)![0];
+---
+<Base title="Apply" description="Apply to work at Nepal Digital Systems. Send your details, CV and a cover letter to our team in Lalitpur." closing={false}>
+  <div class="wrap page split">
+    <header>
+      <h1>Apply to NDS</h1>
+      <p class="lead">Tell us about yourself and the work you want to do. We give preference to candidates who include a cover letter.</p>
+    </header>
+    <div>
+      <noscript><p class="notice">This form needs JavaScript. You can also email your application to <a class="link" href={`mailto:${contact.email}`}>{contact.email}</a>.</p></noscript>
+      <form id="apply" method="post" novalidate data-api={site.forms.apply.endpoint} data-job-api={jobApi}>
+        <p id="job" class="job" role="status" hidden></p>
+        <div class="field" id="role-field">
+          <label for="preferredRole">Preferred role</label>
+          <input id="preferredRole" name="preferredRole" type="text" maxlength="120" required aria-describedby="preferredRole-hint preferredRole-error" />
+          <p class="hint" id="preferredRole-hint">For example, full stack developer</p>
+          <p class="error" id="preferredRole-error"></p>
+        </div>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+          <p class="error" id="name-error"></p>
+        </div>
+        <div class="pair">
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+            <p class="error" id="email-error"></p>
+          </div>
+          <div class="field">
+            <label for="phone">Phone number (optional)</label>
+            <input id="phone" name="phone" type="tel" autocomplete="tel" aria-describedby="phone-error" />
+            <p class="error" id="phone-error"></p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="resume">CV (optional)</label>
+          <input id="resume" name="resume" type="file" accept=".pdf,.docx,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document" aria-describedby="resume-hint resume-error" />
+          <p class="hint" id="resume-hint">PDF or DOCX, up to 5 MB</p>
+          <p class="error" id="resume-error"></p>
+        </div>
+        <div class="field">
+          <label for="coverLetter">Cover letter (optional)</label>
+          <textarea id="coverLetter" name="coverLetter" rows="9"></textarea>
+        </div>
+        <div>
+          <button class="btn" type="submit" disabled>Submit application</button>
+          <p class="sr" id="sending" role="status"></p>
+          <p id="failed" class="notice" role="alert" tabindex="-1" hidden>We could not send your application. Please try again, or email it to <a class="link" href={`mailto:${contact.email}`}>{contact.email}</a>.</p>
+        </div>
+      </form>
+      <div id="done" tabindex="-1" hidden>
+        <h2>Application sent</h2>
+        <p class="lead">Thank you. We have received your application and will be in touch.</p>
+        <p class="back"><a class="link" href="/careers">Back to careers</a></p>
+      </div>
+    </div>
+  </div>
+</Base>
+<script>
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const form = $<HTMLFormElement>('apply');
+  const button = form.querySelector('button')!;
+  const input = (id: string) => $<HTMLInputElement>(id);
+  const jobNote = $('job');
+  const roleField = $('role-field');
+  let jobId = new URLSearchParams(location.search).get('jobId')?.trim() ?? '';
+
+  const checks: Record<string, () => string> = {
+    preferredRole: () => (jobId || input('preferredRole').value.trim() ? '' : 'Enter the role you are interested in.'),
+    name: () => (input('name').value.trim() ? '' : 'Enter your full name.'),
+    email: () => {
+      const value = input('email').value.trim();
+      if (!value) return 'Enter your email address.';
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value) && input('email').validity.valid ? '' : 'Enter a valid email address, such as name@example.com.';
+    },
+    phone: () => {
+      const value = input('phone').value.trim();
+      return !value || value.length >= 7 ? '' : 'Enter at least 7 characters, or leave this empty.';
+    },
+    resume: () => {
+      const file = input('resume').files?.[0];
+      if (!file) return '';
+      if (!/\.(pdf|docx)$/i.test(file.name)) return 'Choose a PDF or DOCX file.';
+      return file.size > 5 * 1024 * 1024 ? 'This file is over 5 MB. Choose a smaller one.' : '';
+    },
+  };
+  const check = (id: string) => {
+    const message = checks[id]();
+    $(`${id}-error`).textContent = message;
+    if (message) input(id).setAttribute('aria-invalid', 'true');
+    else input(id).removeAttribute('aria-invalid');
+    return !message;
+  };
+  for (const id of Object.keys(checks)) {
+    input(id).addEventListener(id === 'resume' ? 'change' : 'input', () => {
+      if (id === 'resume' || input(id).hasAttribute('aria-invalid')) check(id);
+    });
+  }
+
+  const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  const toHtml = (text: string) => text.trim().split(/\r?\n\s*\n/).filter((p) => p.trim()).map((p) => `<p>${escapeHtml(p.trim()).replace(/\r?\n/g, '<br>')}</p>`).join('');
+
+  if (jobId) {
+    roleField.hidden = true;
+    jobNote.hidden = false;
+    jobNote.textContent = 'You are applying for the role you selected.';
+    fetch(form.dataset.jobApi + encodeURIComponent(jobId), { signal: AbortSignal.timeout(10000) }).then(async (res) => {
+      if (res.status === 404) {
+        jobId = '';
+        roleField.hidden = false;
+        jobNote.textContent = 'That role is no longer open. You can still apply by telling us which role you would like.';
+        return;
+      }
+      const body = await res.json();
+      const title = (body?.data ?? body)?.title;
+      if (res.ok && title) jobNote.textContent = `You are applying for: ${title}`;
+    }).catch(() => {});
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    $('failed').hidden = true;
+    const bad = Object.keys(checks).filter((id) => !check(id));
+    if (bad.length) return input(bad[0]).focus();
+
+    const data = new FormData();
+    if (jobId) data.append('jobId', jobId);
+    else data.append('preferredRole', input('preferredRole').value.trim());
+    data.append('name', input('name').value.trim());
+    data.append('email', input('email').value.trim());
+    const phone = input('phone').value.trim();
+    if (phone) data.append('phone', phone);
+    const letter = toHtml($<HTMLTextAreaElement>('coverLetter').value);
+    if (letter) data.append('coverLetter', letter);
+    const file = input('resume').files?.[0];
+    if (file) data.append('resume', file);
+
+    button.disabled = true;
+    button.textContent = 'Sending';
+    $('sending').textContent = 'Sending your application';
+    try {
+      const res = await fetch(form.dataset.api!, { method: 'POST', body: data });
+      if (!res.ok) throw new Error(String(res.status));
+      form.hidden = true;
+      $('done').hidden = false;
+      $('done').focus();
+    } catch {
+      $('failed').hidden = false;
+      $('failed').focus();
+    } finally {
+      button.disabled = false;
+      button.textContent = 'Submit application';
+      $('sending').textContent = '';
+    }
+  });
+  button.disabled = false;
+</script>
+<style>
+  .page { padding-block: clamp(3.5rem, 7vw, 6.5rem) var(--band); }
+  .page h1 + .lead { margin-top: 1.5rem; }
+  .page > div { min-width: 0; }
+  @media (min-width: 900px) { .page { grid-template-columns: 5fr 7fr; column-gap: clamp(3rem, 7vw, 6rem); } }
+  form { display: grid; gap: 1.75rem; }
+  form[hidden], .field[hidden] { display: none; }
+  .pair { display: grid; gap: 1.75rem var(--gap); }
+  @media (min-width: 640px) { .pair { grid-template-columns: 1fr 1fr; } }
+  .field { align-content: start; }
+  .hint { color: var(--slate); font-size: var(--t-sm); }
+  .error { color: #a32020; font-size: var(--t-sm); font-weight: 500; }
+  .error:empty { display: none; }
+  .field input[aria-invalid] { border-color: #a32020; }
+  input[type='file'] { padding: .55rem .6rem; }
+  input[type='file']::file-selector-button { font: inherit; font-size: var(--t-sm); font-weight: 560; color: var(--navy); background: var(--mist); border: 0; border-radius: 4px; padding: .45rem .9rem; margin-right: .9rem; cursor: pointer; }
+  .job { font-size: var(--t-lead); font-weight: 560; line-height: 1.4; }
+  .btn:disabled { opacity: .65; cursor: default; }
+  .notice { margin-top: 1.25rem; padding: 1rem 1.25rem; background: var(--mist); border-radius: var(--radius); }
+  noscript .notice { margin: 0 0 2rem; }
+  #done { outline: none; }
+  #done .lead { margin-top: 1rem; }
+  .back { margin-top: 1.75rem; }
+</style>

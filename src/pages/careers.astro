@@ -1,0 +1,103 @@
+---
+import Base from '../layouts/Base.astro';
+import about from '../../content/about.json';
+import { site, image } from '../lib/content';
+const api = site.forms.jobs.list.match(/https:\S+/)![0];
+const photo = image('/assets/nds-team-meeting-qPXxcv1B.webp');
+const teams = about.team.disciplines.map((d) => d.title.replace('&', 'and').replace(/ (Engineers|System|Operations)/g, (m) => m.toLowerCase()));
+---
+<Base title="Careers" description="Work with the engineers at Nepal Digital Systems in Lalitpur. See open positions or send us your CV." closing={false}>
+  <header class="page-head wrap">
+    <div>
+      <h1>Join our team</h1>
+      <p class="lead">We are 20+ engineers in Lalitpur, building connected products for clients around the world.</p>
+    </div>
+    <img src={photo.file} width={photo.width} height={photo.height} alt="Two engineers at their computers, with a breadboard circuit and an open notebook on the desk" />
+  </header>
+
+  <section class="band band-mist">
+    <div class="wrap split">
+      <h2>Open positions</h2>
+      <div>
+        <div id="jobs" data-api={api}>
+          <h3>No open roles right now</h3>
+        </div>
+        <p class="muted anyway"><span id="unfit" hidden>Don’t see a role that fits? </span>Send us your CV anyway, and we will reach out when the right position opens up.</p>
+        <a class="btn" href="/apply">Send us your CV</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="band wrap split">
+    <h2>The teams here</h2>
+    <div>
+      <ul class="teams">{teams.map((t) => <li>{t}</li>)}</ul>
+      <a class="link" href="/about">More about the company</a>
+    </div>
+  </section>
+</Base>
+<script>
+  interface Job { id: string | number; title: string; location?: string; workType?: string; jobType?: string; description?: string }
+  const names: Record<string, string> = { remote: 'remote', hybrid: 'hybrid', onsite: 'on-site', 'full-time': 'full time', 'part-time': 'part time' };
+  const make = (tag: string, text = '', cls = '') => {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  };
+  /** The API sends descriptions as HTML. Read it in an inert document and keep only the text. */
+  const describe = (html: string) => {
+    const box = make('details');
+    box.append(make('summary', 'Read the job description'));
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const blocks = [...doc.querySelectorAll('h1,h2,h3,h4,p,li')].filter((n) => !n.querySelector('p,li'));
+    for (const n of blocks.length ? blocks : [doc.body]) {
+      const text = n.textContent?.trim();
+      if (text) box.append(make('p', text, /^H\d$/.test(n.tagName) ? 'job-head' : n.closest('li') ? 'job-item' : ''));
+    }
+    return box;
+  };
+  const root = document.getElementById('jobs')!;
+  (async () => {
+    try {
+      const res = await fetch(root.dataset.api!, { signal: AbortSignal.timeout(10000) });
+      if (!res.ok) return;
+      const jobs = ((await res.json())?.data ?? []).filter((j: Job) => j?.id && j.title) as Job[];
+      if (!jobs.length) return;
+      const list = make('ul', '', 'job-list');
+      for (const job of jobs) {
+        const li = make('li');
+        const facts = [job.location, names[job.workType ?? ''] ?? job.workType, names[job.jobType ?? ''] ?? job.jobType].filter(Boolean).join(', ');
+        const text = make('div');
+        text.append(make('h3', job.title));
+        if (facts) text.append(make('p', facts[0].toUpperCase() + facts.slice(1), 'muted'));
+        const link = make('a', 'Apply', 'btn') as HTMLAnchorElement;
+        link.href = `/apply?jobId=${encodeURIComponent(job.id)}`;
+        link.setAttribute('aria-label', `Apply for ${job.title}`);
+        li.append(text, link);
+        if (job.description) li.append(describe(job.description));
+        list.append(li);
+      }
+      root.replaceChildren(list);
+      document.getElementById('unfit')!.hidden = false;
+    } catch { /* keep the static message */ }
+  })();
+</script>
+<style>
+  .page-head { display: grid; gap: 3rem clamp(2.5rem, 5vw, 4.5rem); align-items: center; }
+  .page-head img { width: 100%; border-radius: var(--radius); }
+  @media (min-width: 900px) { .page-head { grid-template-columns: 7fr 5fr; } }
+  .anyway { margin-block: .75rem 1.75rem; max-width: 34rem; }
+  .teams { margin-bottom: 2rem; border-bottom: 1px solid var(--line); }
+  .teams li { padding-block: 1rem; border-top: 1px solid var(--line); font-size: var(--t-lead); line-height: 1.4; }
+  /* Built by the script above, so not scoped */
+  :global(.job-list) { margin-bottom: 2.5rem; border-bottom: 1px solid #cdd5e2; }
+  :global(.job-list > li) { display: grid; grid-template-columns: 1fr auto; gap: 1rem var(--gap); align-items: center; padding-block: 1.6rem; border-top: 1px solid #cdd5e2; }
+  :global(.job-list h3) { overflow-wrap: anywhere; }
+  :global(.job-list .muted) { margin-top: .25rem; }
+  :global(.job-list details) { grid-column: 1 / -1; max-width: 42rem; }
+  :global(.job-list summary) { color: var(--navy); font-weight: 560; cursor: pointer; }
+  :global(.job-list details p) { margin-top: .9rem; color: var(--slate); }
+  :global(.job-list details .job-head) { margin-top: 1.75rem; color: var(--ink); font-weight: 560; }
+  :global(.job-list details .job-item) { display: list-item; list-style: disc; margin: .4rem 0 0 1.25rem; }
+</style>

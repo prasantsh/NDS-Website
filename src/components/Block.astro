@@ -1,0 +1,9 @@
+---
+/** Isometric block. tone: white | tint | navy | grey. Stroke is always navy. */
+import { block } from '../lib/iso';
+interface Props { x: number; y: number; w: number; d: number; h?: number; r?: number; z?: number; tone?: 'white' | 'tint' | 'navy' | 'grey'; sw?: number }
+const { x, y, w, d, h = 10, r = 6, z = 0, tone = 'white', sw = 2 } = Astro.props;
+const b = block(x, y, w, d, h, r, z);
+const t = { white: ['#dbe3f1', '#fff'], tint: ['#b9c7e0', '#dbe3f1'], navy: ['#182746', '#253b68'], grey: ['#85898f', '#c9cdd4'] }[tone];
+---
+<g stroke="#253b68" stroke-width={sw} stroke-linejoin="round"><path d={b.body} fill={t[0]} /><path d={b.top} fill={t[1]} /></g>

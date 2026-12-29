@@ -1,0 +1,12 @@
+---
+const { light = false, width = 84 } = Astro.props;
+const main = light ? '#fff' : 'var(--logo-main, #253b68)';
+const grey = light ? '#a9b3c6' : 'var(--logo-grey, #a0a0a0)';
+const mix = light ? '#d5dbe6' : 'var(--logo-mix, #636d84)';
+---
+<svg viewBox="0 0 627 311" width={width} role="img" aria-label="Nepal Digital Systems">
+  <path fill={main} d="M7 299V100a91.7 91.7 0 0 1 183.4 0v199h-48.600V100a43.200 43.200 0 0 0-86.400 0v199ZM358 9h49v290h-49Z"/>
+  <path fill={grey} fill-rule="evenodd" d="M221 207a93 93 0 1 0 186 0a93 93 0 1 0-186 0ZM270 207a44 44 0 1 1 88 0a44 44 0 1 1-88 0Z"/>
+  <path fill={mix} d="M358 125.500A93 93 0 0 1 407 207a93 93 0 0 1-49 81.500Z"/>
+  <path fill="none" stroke={grey} stroke-width="49" d="M599 73C585 47 563 33 540 33C505 33 477 57 477 90C477 125 505 143 535 156C570 171 592 183 592 214C592 250 565 275 531 275C502 275 478 260 464 236"/>
+</svg>

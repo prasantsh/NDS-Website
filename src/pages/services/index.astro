@@ -1,0 +1,38 @@
+---
+import Base from '../../layouts/Base.astro';
+import { categories } from '../../lib/content';
+import { copy, sentence } from './_copy';
+---
+<Base title="Services" description="Hardware, firmware, wireless, cloud and application engineering for connected products, plus commissioning and support after launch.">
+  <header class="page-head wrap">
+    <h1>What we build</h1>
+    <p class="lead">End-to-end engineering services, from silicon to cloud. Take the whole stack or only the part you need.</p>
+  </header>
+  <div class="wrap list">
+    {categories.map((c: any) => (
+      <section class="split" id={c.id} aria-labelledby={`${c.id}-title`}>
+        <h2 id={`${c.id}-title`}>{sentence(c.title)}</h2>
+        <ul>
+          {c.items.map((s: any) => (
+            <li>
+              <h3><a href={s.route}>{sentence(s.title)}</a></h3>
+              <p class="muted">{copy[s.slug].summary}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .list { padding-bottom: var(--band); }
+  section { padding-block: clamp(2.5rem, 5vw, 4.5rem); border-top: 1px solid var(--line); }
+  h2 { font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2.125rem); }
+  li { padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  li:first-child { padding-top: 0; border-top: 0; }
+  li:last-child { padding-bottom: 0; }
+  li p { margin-top: .35rem; max-width: 40rem; }
+  h3 a { text-decoration: underline transparent; text-decoration-thickness: 1.5px; text-underline-offset: .22em; transition: text-decoration-color .15s; }
+  h3 a:hover { color: var(--navy); text-decoration-color: currentColor; }
+  @media (min-width: 900px) { h2 { margin-top: -.15rem; } }
+</style>

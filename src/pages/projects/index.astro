@@ -1,0 +1,19 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import { projects } from '../../lib/content';
+---
+<Base title="Projects" description="Selected work from Nepal Digital Systems: wireless protocol stacks, custom firmware, full IoT platforms and embedded payment terminals.">
+  <header class="page-head wrap">
+    <h1>Our work</h1>
+    <p class="lead">From wireless protocol stacks and custom firmware to full IoT platforms and embedded payment terminals. Our in-house team builds each project end to end across firmware, hardware, cloud and mobile.</p>
+  </header>
+  <section class="wrap list" aria-labelledby="all">
+    <h2 id="all" class="sr">All projects</h2>
+    <div class="grid grid-3">{projects.map((p) => <ProjectCard project={p} title={p.title.replace(' - ', ': ')} />)}</div>
+  </section>
+</Base>
+<style>
+  .list { padding-bottom: var(--band); }
+  .grid { row-gap: 3.5rem; }
+</style>

@@ -1,0 +1,15 @@
+---
+const { title = 'Tell us what you are building', text = 'Describe the product and where it stands today. An engineer will help you work out the next step.', cta = 'Book a free consultation', to = '/contact' } = Astro.props;
+---
+<section class="closing">
+  <div class="wrap">
+    <div><h2>{title}</h2><p>{text}</p></div>
+    <a class="btn btn-light" href={to}>{cta}</a>
+  </div>
+</section>
+<style>
+  .closing { background: var(--navy); color: #fff; padding-block: clamp(4rem, 8vw, 7rem); }
+  .wrap { display: flex; flex-wrap: wrap; gap: 2rem 4rem; align-items: center; justify-content: space-between; }
+  h2 { color: #fff; }
+  p { color: #ccd6ea; font-size: var(--t-lead); max-width: 36rem; margin-top: 1rem; line-height: 1.55; }
+</style>

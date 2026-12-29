@@ -1,0 +1,116 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+import Closing from '../components/Closing.astro';
+import { nav, contact, categories, sentence } from '../lib/content';
+interface Props { title?: string; description?: string; closing?: boolean; noindex?: boolean }
+const { title, description = 'IoT and embedded engineering firm in Nepal. Hardware, firmware, wireless, cloud and apps from one team, for global clients since 2018.', closing = true, noindex = false } = Astro.props;
+const full = title ? `${title} | Nepal Digital Systems` : 'Nepal Digital Systems | IoT and embedded engineering';
+const path = Astro.url.pathname;
+const url = new URL(path, Astro.site);
+const org = {
+  '@context': 'https://schema.org', '@type': 'Organization',
+  name: 'Nepal Digital Systems Pvt. Ltd.', alternateName: 'NDS', url: Astro.site, foundingDate: '2018',
+  logo: new URL('/images/brand/nds-logo.png', Astro.site), email: contact.email, telephone: contact.phones[0].dial,
+  sameAs: contact.socials.map((s: any) => s.href),
+};
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{full}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={full} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={new URL('/images/team/nds-team-group-1.webp', Astro.site)} />
+    <meta name="theme-color" content="#253b68" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline type="application/ld+json" set:html={JSON.stringify(org)} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="top">
+      <div class="wrap">
+        <a href="/" class="home" aria-label="Nepal Digital Systems, home"><Logo /></a>
+        <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+        <nav id="nav" aria-label="Main">
+          {nav.map((n) => <a href={n.to} aria-current={path.startsWith(n.to) ? 'page' : undefined}>{n.label}</a>)}
+          <a class="btn" href="/contact">Get in touch</a>
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    {closing && <Closing />}
+    <footer>
+      <div class="wrap">
+        <div class="cols">
+          <div class="who">
+            <Logo light width={96} />
+            <address>
+              {contact.address.map((l: string) => <>{l}<br /></>)}
+            </address>
+            <p>{contact.phones.map((p: any) => <><a href={`tel:${p.dial}`}>{p.display}</a><br /></>)}<a href={`mailto:${contact.email}`}>{contact.email}</a></p>
+          </div>
+          <div><h2>Services</h2><ul>{categories.map((c: any) => <li><a href={`/services#${c.id}`}>{sentence(c.title)}</a></li>)}</ul></div>
+          <div><h2>Company</h2><ul>{[...nav.slice(1), { label: 'Contact', to: '/contact' }].map((n) => <li><a href={n.to}>{n.label}</a></li>)}</ul></div>
+          <div><h2>Follow</h2><ul>{contact.socials.map((s: any) => <li><a href={s.href} rel="noopener">{s.name}</a></li>)}<li><a href={contact.whatsappHref} rel="noopener">WhatsApp</a></li></ul></div>
+        </div>
+        <div class="base"><span>© {new Date().getFullYear()} Nepal Digital Systems Pvt. Ltd.</span><span><a href="/policies">Policies</a><a href="/terms">Terms and conditions</a></span></div>
+      </div>
+    </footer>
+    <script>
+      const btn = document.querySelector<HTMLButtonElement>('.menu')!;
+      const set = (open: boolean) => { btn.setAttribute('aria-expanded', String(open)); btn.textContent = open ? 'Close' : 'Menu'; };
+      btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && btn.getAttribute('aria-expanded') === 'true') { set(false); btn.focus(); } });
+    </script>
+  </body>
+</html>
+<style>
+  .top { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; min-height: var(--head); }
+  .home { display: block; padding: .5rem 0; }
+  nav { display: flex; align-items: center; gap: 2.25rem; }
+  nav a:not(.btn) { text-decoration: none; font-size: 1rem; font-weight: 500; padding: .5rem 0; box-shadow: inset 0 -2px transparent; }
+  nav a:not(.btn):hover { color: var(--navy); box-shadow: inset 0 -2px #b1bfd9; }
+  nav a[aria-current] { color: var(--navy); box-shadow: inset 0 -2px var(--navy) !important; }
+  nav .btn { min-height: 44px; padding: .5rem 1.15rem; margin-left: .5rem; }
+  .menu { display: none; font: inherit; font-weight: 560; color: var(--navy); background: none; border: 0; min-height: 44px; padding: 0 .25rem; cursor: pointer; }
+  /* Homepage: the bar floats over the scene, then turns solid */
+  :global(.is-home) .top { position: fixed; left: 0; right: 0; transition: background-color .25s, border-color .25s; }
+  :global(.over-scene) .top { background: transparent; border-color: transparent; color: #fff; --logo-main: #fff; --logo-grey: #b4bfd4; --logo-mix: #dbe1ec; }
+  :global(.over-scene) nav a:not(.btn):hover { color: #fff; }
+  :global(.over-scene) .top .btn { background: #fff; border-color: #fff; color: var(--navy); }
+  :global(.over-scene) .menu { color: #fff; }
+  .top :global(svg path) { transition: fill .25s, stroke .25s; }
+  @media (max-width: 860px) {
+    :global(.over-scene) .top:has([aria-expanded='true']) { background: #fff; color: var(--ink); --logo-main: #253b68; --logo-grey: #a0a0a0; --logo-mix: #636d84; }
+    :global(.over-scene) .menu[aria-expanded='true'] { color: var(--navy); }
+    :global(.over-scene) nav a:not(.btn):hover { color: var(--navy); }
+    :global(.over-scene) .top nav .btn { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .menu { display: block; }
+    nav { display: none; position: absolute; inset: 100% 0 auto; background: #fff; flex-direction: column; align-items: stretch; gap: 0; padding: .5rem 1.25rem 1.5rem; border-bottom: 1px solid var(--line); }
+    .menu[aria-expanded='true'] + nav { display: flex; }
+    nav a:not(.btn) { padding: .85rem 0; font-size: 1.1875rem; box-shadow: none !important; }
+    nav .btn { margin: 1rem 0 0; min-height: 50px; }
+  }
+  footer { background: var(--navy-deep); color: #c3cde0; font-size: var(--t-sm); padding-block: clamp(3.5rem, 6vw, 5rem) 2rem; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: #fff; text-decoration: underline; text-underline-offset: .25em; }
+  .cols { display: grid; gap: 2.5rem var(--gap); grid-template-columns: 1fr 1fr; }
+  .who { grid-column: 1 / -1; display: grid; gap: 1.25rem; justify-items: start; }
+  address { font-style: normal; }
+  footer h2 { color: #fff; font-size: 1rem; font-stretch: 100%; letter-spacing: 0; margin-bottom: 1rem; }
+  footer li + li { margin-top: .6rem; }
+  .base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; margin-top: clamp(3rem, 5vw, 4rem); padding-top: 1.5rem; border-top: 1px solid #33456a; }
+  .base span + span { display: flex; gap: 1.5rem; }
+  @media (min-width: 860px) { .cols { grid-template-columns: 5fr 3fr 2fr 2fr; } .who { grid-column: auto; } }
+</style>

@@ -1,0 +1,207 @@
+{
+  "hero": {
+    "title": "About Nepal Digital Systems",
+    "subtitle": "We are a hardware and software engineering firm building connected products for global clients since 2018."
+  },
+  "story": {
+    "title": "Our Story",
+    "paragraphs": [
+      "Nepal Digital Systems was founded in 2018 with a single focus: build production-quality embedded and IoT systems that actually ship. What started as a firmware consulting practice in Lalitpur has grown into a multidisciplinary engineering team of 20+ engineers spanning firmware, hardware design, cloud infrastructure, and mobile development.",
+      "Over the years we have delivered connected products for clients across the USA, Germany, Nepal, and beyond - from open-source IoT platforms with millions of end-user devices, to custom industrial gateways, smart agriculture wearables, and commercial lighting ecosystems.",
+      "Our strength is that we own the full stack. When you work with NDS, you're not stitching together separate firmware, hardware, and software agencies. You get one team that speaks every layer of the stack fluently."
+    ],
+    "image": "/assets/about-office-Y_o4a7gA.webp",
+    "imageAlt": "NDS Office"
+  },
+  "leadership": {
+    "title": "Leadership",
+    "people": [
+      {
+        "name": "Lomas Subedi",
+        "role": "Founder & CEO",
+        "subtitle": "Principal Engineer - Firmware & Embedded Systems",
+        "bio": "With over a decade of hands-on experience in embedded systems, firmware architecture, and wireless protocol design, Lomas founded NDS to address the gap between concept and production in IoT product development. He has personally led firmware development across STM32 and ESP32 platforms using FreeRTOS and Modbus, and has architected several of the company's flagship product deliveries.",
+        "tags": [
+          "ESP32",
+          "STM32",
+          "FreeRTOS",
+          "Modbus",
+          "Matter/Thread"
+        ],
+        "image": "/assets/founder-lomas-RZjhpFlw.webp",
+        "imageAlt": "Lomas Subedi"
+      }
+    ]
+  },
+  "team": {
+    "title": "Our Team",
+    "intro": "A multidisciplinary team that covers every layer of connected product development.",
+    "disciplines": [
+      {
+        "title": "Hardware & System Engineers",
+        "description": "PCB design, system architecture, embedded hardware bring-up, and prototyping",
+        "icon": "circuit-board"
+      },
+      {
+        "title": "Firmware Engineers",
+        "description": "Bare-metal, RTOS, wireless protocol stacks, and low-level driver development",
+        "icon": "cpu"
+      },
+      {
+        "title": "Software Engineers",
+        "description": "Cloud backends, web dashboards, mobile apps, and desktop tooling",
+        "icon": "code-xml"
+      },
+      {
+        "title": "Mechanical Engineers",
+        "description": "Enclosure design, 3D modelling, prototyping, and DFM for production",
+        "icon": "cog"
+      },
+      {
+        "title": "QA Engineers",
+        "description": "Functional testing, test-jig development, validation, and release quality",
+        "icon": "clipboard-check"
+      },
+      {
+        "title": "Administration",
+        "description": "Finance, HR, compliance, and the operational backbone of the company",
+        "icon": "briefcase"
+      },
+      {
+        "title": "Support & Operations",
+        "description": "After-market support, client onboarding, deployment, and field operations",
+        "icon": "headphones"
+      }
+    ]
+  },
+  "life": {
+    "title": "Life at NDS",
+    "intro": "We build serious things, but we're a close-knit team that enjoys the journey. Here's a glimpse into our world.",
+    "gallery": [
+      {
+        "image": "/assets/nds-team-group-1-pIidY0bo.webp",
+        "alt": "Life at NDS 1",
+        "featured": true
+      },
+      {
+        "image": "/assets/nds-lab-workspace-DA9LCPQL.webp",
+        "alt": "Life at NDS 2",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-team-event-1-D1f5r2S6.webp",
+        "alt": "Life at NDS 3",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-team-event-2-Lddma_1c.webp",
+        "alt": "Life at NDS 4",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-workshop-1-BRldT9O5.webp",
+        "alt": "Life at NDS 5",
+        "featured": false
+      },
+      {
+        "image": "/assets/Rikendai_workshop-CAm8ogO_.webp",
+        "alt": "Life at NDS 6",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-team-group-2-Ct1FRiH2.webp",
+        "alt": "Life at NDS 7",
+        "featured": true
+      },
+      {
+        "image": "/assets/nds-workshop-2-DZpDZ4p7.webp",
+        "alt": "Life at NDS 8",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-team-meeting-qPXxcv1B.webp",
+        "alt": "Life at NDS 9",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-team-photo-C9tkqSr5.webp",
+        "alt": "Life at NDS 10",
+        "featured": true
+      },
+      {
+        "image": "/assets/nds-life-1-Vkptdja9.webp",
+        "alt": "Life at NDS 11",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-life-2-CkZzWmuX.webp",
+        "alt": "Life at NDS 12",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-life-3-ld8RwNM1.webp",
+        "alt": "Life at NDS 13",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-lab-workspace1-DhyOFQfR.jpg",
+        "alt": "Life at NDS 14",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-lab-workspace2-DgdwSbJX.jpg",
+        "alt": "Life at NDS 15",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-lab-workspace3-D2qRejSB.jpg",
+        "alt": "Life at NDS 16",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-lab-workspace4-B_-7Uc5Q.webp",
+        "alt": "Life at NDS 17",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-lab-workspace5-Bd9LTcqM.webp",
+        "alt": "Life at NDS 18",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-life-4-BffPhoSt.webp",
+        "alt": "Life at NDS 19",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-life-5-C0QUi35L.webp",
+        "alt": "Life at NDS 20",
+        "featured": true
+      },
+      {
+        "image": "/assets/nds-workshop-3-F7XHIqKd.webp",
+        "alt": "Life at NDS 21",
+        "featured": false
+      },
+      {
+        "image": "/assets/nds-workshop-4-CXReuMrd.webp",
+        "alt": "Life at NDS 22",
+        "featured": false
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready to Build Together?",
+    "text": "We work with startups, scaleups, and enterprise teams building connected products.",
+    "buttons": [
+      {
+        "label": "Talk to Us",
+        "to": "/contact"
+      },
+      {
+        "label": "See Our Work",
+        "to": "/projects"
+      }
+    ]
+  }
+}

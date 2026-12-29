@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+const links = [
+  { to: '/services', label: 'Services', text: 'Hardware, firmware, wireless, cloud and apps.' },
+  { to: '/projects', label: 'Projects', text: 'Connected products we have engineered.' },
+  { to: '/contact', label: 'Contact', text: 'Email, phone, WhatsApp or a short form.' },
+];
+---
+<Base title="Page not found" description="This page does not exist or has moved." closing={false} noindex>
+  <header class="page-head wrap">
+    <h1>We can’t find that page</h1>
+    <p class="lead">It may have moved, or the address may have a typo. One of these should help.</p>
+  </header>
+  <ul class="wrap">
+    {links.map((l) => <li><h2><a href={l.to}>{l.label}</a></h2><p class="muted">{l.text}</p></li>)}
+  </ul>
+</Base>
+<style>
+  ul { padding-bottom: var(--band); }
+  li { display: grid; gap: .4rem var(--gap); padding-block: 1.5rem; border-top: 1px solid var(--line); }
+  @media (min-width: 800px) { li { grid-template-columns: 4fr 8fr; align-items: baseline; } }
+  h2 { font-size: var(--t-h3); line-height: 1.3; letter-spacing: -0.01em; }
+  a { text-decoration: underline transparent; text-underline-offset: .25em; }
+  a:hover { color: var(--navy); text-decoration-color: currentColor; }
+</style>

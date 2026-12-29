@@ -1,0 +1,19 @@
+---
+import ProjectIllo from './ProjectIllo.astro';
+const { project, title = project.title, text = project.shortDescription } = Astro.props;
+---
+<a class="card" href={project.route}>
+  <div class="art"><ProjectIllo slug={project.slug} /></div>
+  <h3>{title}</h3>
+  <p class="muted small">{text}</p>
+</a>
+<style>
+  .card { display: block; text-decoration: none; }
+  .art { background: var(--mist); border-radius: var(--radius); padding: 0; margin-bottom: 1.25rem; transition: background-color .2s; }
+  .art :global(svg) { width: 100%; }
+  .card:hover .art { background: var(--tint); }
+  h3 { text-decoration: underline transparent; text-underline-offset: .2em; text-decoration-thickness: 1.5px; }
+  .card:hover h3 { text-decoration-color: var(--navy); }
+  p { margin-top: .5rem; }
+  :global(.band-mist) .art { background: #fff; }
+</style>

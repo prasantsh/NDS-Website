@@ -1,0 +1,196 @@
+---
+/**
+ * Homepage opening: logo intro, full-bleed 3D scene, then on scroll the scene shrinks into the centre tile
+ * of the work grid while the other tiles slide in. Without JavaScript, or with reduced motion, the same
+ * content is a plain hero followed by a plain grid.
+ */
+import { projects } from '../lib/content';
+const pick = (slug: string) => projects.find((p) => p.slug === slug);
+const centre = pick('ezlopi-iot-platform');
+const sides = [
+  { p: pick('matter-over-thread-smart-lighting'), at: 'a', from: -1 },
+  { p: pick('rs485-smart-shade-controller'), at: 'b', from: -1 },
+  { p: pick('rental-space-intelligence-sensor'), at: 'c', from: 1 },
+  { p: pick('ev-charging-smart-plug'), at: 'd', from: 1 },
+];
+const short: Record<string, string> = {
+  'ezlopi-iot-platform': 'EzloPi development platform',
+  'matter-over-thread-smart-lighting': 'Matter-over-Thread lighting',
+  'rs485-smart-shade-controller': '10-channel shade controller',
+  'rental-space-intelligence-sensor': 'Rental space sensor',
+  'ev-charging-smart-plug': 'EV charging smart plug',
+};
+---
+<div class="intro" aria-hidden="true">
+  <i class="flood"></i>
+  <svg viewBox="0 0 627 311">
+    <g class="n"><path d="M7 299V100a91.700 91.700 0 0 1 183.400 0v199h-48.600V100a43.200 43.200 0 0 0-86.400 0v199Z" /></g>
+    <g class="stem"><path d="M358 9h49v290h-49Z" /></g>
+    <g class="o"><path fill-rule="evenodd" d="M221 207a93 93 0 1 0 186 0a93 93 0 1 0-186 0ZM270 207a44 44 0 1 1 88 0a44 44 0 1 1-88 0Z" /><path class="cut" d="M221 207a93 93 0 0 1 93-93v49a44 44 0 0 0-44 44Z" /></g>
+    <g class="s"><path fill="none" stroke-width="49" d="M599 73C585 47 563 33 540 33C505 33 477 57 477 90C477 125 505 143 535 156C570 171 592 183 592 214C592 250 565 275 531 275C502 275 478 260 464 236" /></g>
+  </svg>
+</div>
+
+<section class="opening">
+  <div class="stage">
+    <div class="frame">
+      <div class="view">
+        <img class="poster" src="/images/hero-scene.webp" width="1920" height="1080" alt="Connected products on a navy studio floor: a device opened into its layers, a ring lamp, a payment terminal, a thermostat, a sensor and a circuit board" fetchpriority="high" />
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <div class="copy wrap">
+        <h1>We engineer connected products, from circuit board to app</h1>
+        <p>One team for hardware, firmware, wireless, cloud and apps.</p>
+        <div class="btn-row"><a class="btn btn-light" href="/contact">Talk to us</a><a class="btn line" href="/projects">See our work</a></div>
+      </div>
+    </div>
+    <div class="work wrap">
+      <h2><span>Recent work</span></h2>
+      <a class="tile centre" href={centre.route}><img src={`/images/models/${centre.slug}.webp`} width="1200" height="900" alt="" /><span>{short[centre.slug]}</span></a>
+      {sides.map(({ p, at, from }) => (
+        <a class:list={['tile', at]} data-from={from} href={p.route}><img src={`/images/models/${p.slug}.webp`} width="1200" height="900" alt="" /><span>{short[p.slug]}</span></a>
+      ))}
+      <a class="all btn btn-quiet" href="/projects">View all {projects.length} projects</a>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { canWebGL } from '../lib/webgl';
+  const root = document.documentElement;
+  const motion = root.classList.contains('motion');
+  const $ = <T extends HTMLElement>(q: string) => document.querySelector<T>(q)!;
+  const opening = $('.opening'), stage = $('.stage'), frame = $('.frame'), view = $('.view'), copy = $('.copy');
+  const centre = $('.tile.centre'), title = $('.work h2'), all = $('.work .all'), canvas = $<HTMLCanvasElement>('.view canvas');
+  const sides = [...document.querySelectorAll<HTMLElement>('.tile[data-from]')];
+  type Scene = Awaited<ReturnType<typeof import('../three/scene')['startScene']>>;
+  let scene: Scene | undefined, revealed = !root.classList.contains('intro-on');
+
+  if (canWebGL()) import('../three/scene').then(({ startScene }) => startScene(canvas, { still: !motion })).then((s) => {
+    scene = s; canvas.classList.add('on');
+    if (revealed) s.open();
+  }).catch(() => opening.classList.add('flat'));
+  else opening.classList.add('flat');
+  if (!revealed) setTimeout(() => { revealed = true; scene?.open(); root.classList.remove('intro-on'); try { sessionStorage.setItem('intro', '1'); } catch {} }, 2700);
+
+  const clamp = (x: number) => Math.min(Math.max(x, 0), 1);
+  const part = (p: number, a: number, b: number) => clamp((p - a) / (b - a));
+  const inOut = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
+  const out = (x: number) => 1 - Math.pow(1 - x, 3);
+  const header = () => root.classList.toggle('over-scene', motion ? now < 0.1 : scrollY < stage.offsetHeight * 0.5 && scrollY < innerHeight - 80);
+
+  let now = 0, running = false, T = { l: 0, t: 0, w: 1, h: 1 }, W = 1, H = 1;
+  const measure = () => {
+    centre.style.transform = '';
+    const s = stage.getBoundingClientRect(), c = centre.getBoundingClientRect();
+    W = s.width; H = s.height; T = { l: c.left - s.left, t: c.top - s.top, w: c.width, h: c.height };
+  };
+  const paint = (p: number) => {
+    const e = inOut(part(p, 0, 0.62));
+    const scale = 1 + (Math.max(T.w / W, T.h / H) - 1) * e;
+    const cx = (T.l + T.w / 2 - W / 2) * e, spare = Math.max((H * scale - T.h) / 2, 0),
+      cy = (T.t + T.h / 2 - H / 2 + (W < H ? spare * 0.62 : 0)) * e;   // phones: keep the device, not the floor, in the tile
+    frame.style.clipPath = `inset(${T.t * e}px ${(W - T.l - T.w) * e}px ${(H - T.t - T.h) * e}px ${T.l * e}px round ${8 * Math.min(e * 6, 1)}px)`;
+    view.style.transform = `translate(${cx}px, ${cy}px) scale(${scale})`;
+    const gone = part(p, 0, 0.16);
+    copy.style.opacity = String(1 - gone); copy.style.visibility = gone === 1 ? 'hidden' : 'visible';
+    copy.style.transform = `translateY(${-gone * 28}px)`;
+    const swap = part(p, 0.52, 0.68);
+    frame.style.opacity = String(1 - swap); frame.style.visibility = swap === 1 ? 'hidden' : 'visible';
+    centre.style.opacity = String(part(p, 0.5, 0.58));
+    sides.forEach((el, i) => {
+      const x = out(part(p, 0.34 + (i % 2) * 0.06, 0.8 + (i % 2) * 0.06));
+      el.style.transform = `translateX(${(1 - x) * Number(el.dataset.from) * (W * 0.42)}px)`; el.style.opacity = String(Math.min(x * 3, 1));
+    });
+    const h = out(part(p, 0.42, 0.84));
+    title.style.transform = `translateX(${(1 - h) * W * 0.5}px)`; title.style.opacity = String(Math.min(h * 2.5, 1));
+    all.style.opacity = String(part(p, 0.8, 0.92)); all.style.visibility = p > 0.8 ? 'visible' : 'hidden';
+    scene?.progress(swap === 1 ? 1 : e * 0.9);
+  };
+  const goal = () => clamp(-opening.getBoundingClientRect().top / Math.max(opening.offsetHeight - H, 1));
+  let last = 0;
+  const loop = (t: number) => {
+    const dt = Math.min((t - last) / 1000, 0.05), g = goal(); last = t;
+    now += (g - now) * (1 - Math.exp(-dt * 9));
+    if (Math.abs(g - now) < 0.0006) now = g;
+    paint(now); header();
+    if (now !== g) requestAnimationFrame(loop); else running = false;
+  };
+  const kick = () => { if (!running) { running = true; last = performance.now(); requestAnimationFrame(loop); } };
+  if (motion) {
+    const reset = () => { measure(); now = goal(); paint(now); header(); };
+    reset(); new ResizeObserver(reset).observe(stage);
+    addEventListener('scroll', kick, { passive: true });
+    // Keyboard users reach tiles that are still off stage: bring the finished grid into view.
+    $('.work').addEventListener('focusin', (e) => { if (goal() < 0.9 && (e.target as HTMLElement).matches(':focus-visible')) scrollTo({ top: opening.offsetTop + opening.offsetHeight - H, behavior: 'instant' }); });
+  } else { header(); addEventListener('scroll', header, { passive: true }); }
+</script>
+
+<style>
+  .stage { position: relative; background: #fff; }
+  .frame { position: relative; height: 100svh; min-height: 560px; overflow: hidden; background: #1d3059; }
+  .view { position: absolute; inset: 0; }
+  .view > * { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+  :global(.motion) .opening:not(.flat) .poster { visibility: hidden; }
+  .view canvas { opacity: 0; transition: opacity .5s; }
+  .view canvas.on { opacity: 1; }
+  .copy { position: absolute; left: 0; right: 0; bottom: clamp(2rem, 6svh, 4rem); color: #fff; }
+  h1 { color: #fff; max-width: 11.5em; font-size: clamp(1.9375rem, 1.35rem + 2.1vw, 3.25rem); }
+  .copy p { margin-top: 1rem; font-size: var(--t-lead); color: #dbe3f1; }
+  .copy .btn-row { margin-top: 1.75rem; }
+  .line { background: transparent; border-color: #a9bbdd; }
+  .line:hover { background: #fff; border-color: #fff; color: var(--navy); }
+
+  /* Work grid: centre tile flanked by two columns, heading over the right-hand side */
+  .work { display: grid; gap: 14px; grid-template-columns: 1fr 1fr; padding-block: 3rem; }
+  .work h2 { grid-column: 1 / -1; font-size: clamp(2.25rem, 7.2vw, 6.25rem); line-height: 1; letter-spacing: -0.035em; color: var(--navy); white-space: nowrap; }
+  .tile { position: relative; display: block; overflow: hidden; min-height: 0; background: var(--mist); border-radius: 8px; text-decoration: none; }
+  .tile img { width: 100%; height: 100%; object-fit: contain; padding-bottom: 1.5rem; }
+  .tile span { position: absolute; left: 1rem; right: 1rem; bottom: .8rem; font-size: .9375rem; font-weight: 560; line-height: 1.25; text-decoration: underline transparent; text-underline-offset: .25em; }
+  .tile:hover { background: var(--tint); }
+  .tile:hover span { text-decoration-color: currentColor; }
+  .centre { grid-column: 1 / -1; }
+  .all { grid-column: 1 / -1; justify-self: start; }
+  @media (min-width: 800px) {
+    .work { grid-template-columns: 30fr 36fr 34fr; grid-template-rows: auto 1.15fr 1fr; }
+    .work h2 { grid-area: 1 / 2 / 2 / 4; align-self: end; padding-bottom: .5rem; }
+    .centre { grid-area: 2 / 2 / 4 / 3; }
+    .a { grid-area: 1 / 1 / 3 / 2; } .b { grid-area: 3 / 1 / 4 / 2; margin-left: 28%; }
+    .c { grid-area: 2 / 3 / 3 / 4; margin-right: 16%; } .d { grid-area: 3 / 3 / 4 / 4; }
+    .all { grid-column: 1 / -1; justify-self: end; }
+    .centre span { font-size: 1.125rem; left: 1.25rem; bottom: 1.1rem; }
+  }
+
+  /* Pinned version */
+  :global(.motion) .opening { height: 300svh; }
+  :global(.motion) .stage { position: sticky; top: 0; height: 100svh; min-height: 560px; overflow: hidden; }
+  :global(.motion) .frame { position: absolute; inset: 0; height: auto; min-height: 0; z-index: 2; will-change: clip-path; }
+  :global(.motion) .view { will-change: transform; }
+  :global(.motion) .work { position: absolute; inset: var(--head) 0 0; margin: auto; padding-block: 1.25rem; }
+  @media (max-width: 799px) {
+    :global(.motion) .work { grid-template-rows: auto minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr) auto; gap: 10px; padding-block: 1rem; }
+    :global(.motion) .tile span { font-size: .8125rem; left: .75rem; right: .5rem; bottom: .6rem; }
+    :global(.motion) .all { min-height: 44px; }
+  }
+  @media (min-width: 800px) { :global(.motion) .work { grid-template-rows: auto minmax(0, 1.15fr) minmax(0, 1fr) auto; max-width: 1360px; } }
+
+  /* Intro: the ring of the d turns, navy floods in from it, then the letters stand up around it */
+  .intro { display: none; }
+  :global(.intro-on) { overflow: hidden; }
+  :global(.intro-on) .intro { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; background: #0f1a30; animation: lift .7s cubic-bezier(.7, 0, .2, 1) 2.05s forwards; }
+  .flood { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: calc(min(46vw, 400px) * .082 - 20px) -20px 0; border-radius: 50%; background: var(--navy); transform: scale(0); animation: flood .8s cubic-bezier(.7, 0, .2, 1) .75s forwards; }
+  .intro svg { position: relative; width: min(46vw, 400px); overflow: visible; fill: #fff; }
+  .intro g { transform-box: fill-box; transform-origin: center; }
+  .o { fill: #a9b3c6; animation: turn 1.25s cubic-bezier(.6, 0, .2, 1) both; }
+  .o .cut { fill: #fff; animation: vanish .3s ease 1.1s forwards; }
+  .s path { stroke: #a9b3c6; }
+  .n, .stem, .s { clip-path: inset(0 0 0 0); }
+  .n path, .stem path, .s path { transform-box: fill-box; animation: rise .65s cubic-bezier(.2, .8, .2, 1) 1.1s both; }
+  .stem path { animation-delay: 1.18s; } .s path { animation-delay: 1.26s; }
+  .n, .stem, .s { clip-path: inset(-30px); }
+  @keyframes turn { from { transform: scale(0) rotate(-270deg); } 45% { transform: scale(1.5) rotate(-90deg); } to { transform: none; } }
+  @keyframes flood { to { transform: scale(70); } }
+  @keyframes rise { from { transform: translateY(115%); opacity: 0; } 30% { opacity: 1; } }
+  @keyframes vanish { to { opacity: 0; } }
+  @keyframes lift { to { clip-path: inset(0 0 100% 0); } }
+</style>

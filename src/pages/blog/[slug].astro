@@ -1,0 +1,30 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from './_posts';
+export const getStaticPaths = () => posts.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+const { post } = Astro.props;
+---
+<Base title={post.title} description={post.summary}>
+  <article class="wrap">
+    <header class="page-head">
+      <h1>{post.title}</h1>
+      {post.standfirst && <p class="lead">{post.standfirst}</p>}
+    </header>
+    <div class="split">
+      <div class="meta small">
+        <p>Nepal Digital Systems</p>
+        <p class="muted"><time datetime={post.iso}>{post.date}</time></p>
+        <p class="back"><a class="link" href="/blog">All posts</a></p>
+      </div>
+      <div>
+        {post.cover && <img class="cover" src={post.cover.src} width={post.cover.width} height={post.cover.height} alt={post.cover.alt} />}
+        <div class="prose" set:html={post.html} />
+      </div>
+    </div>
+  </article>
+</Base>
+<style>
+  article { padding-bottom: var(--band); }
+  .back { margin-top: 1.25rem; }
+  .cover { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); margin-bottom: clamp(2rem, 4vw, 3rem); }
+</style>

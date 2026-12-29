@@ -1,0 +1,86 @@
+---
+import Base from '../../layouts/Base.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import ProjectIllo from '../../components/ProjectIllo.astro';
+import { projects, site } from '../../lib/content';
+
+export function getStaticPaths() {
+  return projects.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+const { project } = Astro.props;
+const { slug } = project;
+
+// Copy edits: only fields whose source text needed rewriting. Everything else comes from projects.json.
+const edits: Record<string, { challenge?: string; delivered?: string }> = {
+  'ev-charging-smart-plug': {
+    challenge: 'Build a smart plug that can be controlled and monitored remotely, with smooth cloud integration, reliable switching, and the business logic for EV charging management handled on the backend.',
+  },
+  'rs485-smart-shade-controller': {
+    challenge: 'Build a production-grade shade motor controller that manages 10 RS485 motors individually and in groups over a local network, with Ethernet and WiFi support, a rich control API, and OTA updates for every microcontroller in the system.',
+    delivered: 'A two-tier, multi-MCU architecture built for reliability and scalability. The network tier runs on ESP32-S3 (ESP-IDF) and hosts a WebSocket server and a comprehensive REST API. The motor control tier uses two STM32 Cortex-M4 microcontrollers, each driving 5 motors over RS485 through dedicated hardware UARTs. OTA is handled end to end: the ESP32-S3 updates itself and orchestrates firmware upgrades for both STM32s over SPI.',
+  },
+  'universal-ir-rf-blaster': {
+    challenge: 'Build a single device that can learn and replicate IR signals from any remote control, regardless of brand, appliance type or IR protocol, and also transmit RF signals, effectively replacing every remote in a home or commercial space.',
+    delivered: 'ESP32-S3 firmware with a raw IR signal capture and decode pipeline supporting all major IR protocols (NEC, Samsung, Sony, RC5, RC6, and raw arbitrary waveforms). It also transmits RF using 433 MHz and 315 MHz protocols. The device acts as a universal remote hub controlled over WiFi, making any IR or RF appliance smart-home-ready.',
+  },
+  'rental-space-intelligence-sensor': {
+    challenge: 'Build an all-in-one sensing device for short-term rental properties that detects air quality degradation, noise disturbances, smoking or vaping, and occupancy violations, and provides precise indoor positioning, all in a single, unobtrusive unit.',
+    delivered: 'ESP32-S3 firmware integrating a full sensor suite, with real-time AQI computation and UWB indoor positioning.',
+  },
+};
+// Highlight lists from site.json, only where they say more than the project text does.
+const listed: Record<string, string> = {
+  'ezlopi-iot-platform': 'EzloPi Platform',
+  'rental-space-intelligence-sensor': 'Rental Space Intelligence Sensor',
+};
+const highlight = listed[slug] && (site.home.highlights as any).items.find((i: any) => i.title === listed[slug]);
+if (listed[slug] && !highlight) throw new Error(`No highlight titled ${listed[slug]}`);
+
+const tidy = (t: string) => t.replace(' - ', ': ');
+const title = tidy(project.title);
+const challenge = edits[slug]?.challenge ?? project.challenge;
+// The heading already says "delivered".
+const delivered = edits[slug]?.delivered ?? project.delivered.replace(/^Delivered (.)/, (_: string, c: string) => c.toUpperCase());
+
+// The two projects sharing the most technology with this one.
+const shared = (p: any) => p.tech.filter((t: string) => project.tech.includes(t)).length;
+const related = projects.filter((p) => p.slug !== slug).sort((a, b) => shared(b) - shared(a)).slice(0, 2);
+---
+<Base title={title} description={project.shortDescription}>
+  <article class="wrap">
+    <header class="page-head">
+      <h1>{title}</h1>
+      <p class="lead">{project.shortDescription}</p>
+    </header>
+    <div class="panel"><ProjectIllo slug={slug} live alt={`3D model of the ${project.title}`} /></div>
+    <section class="split row"><h2>The challenge</h2><p>{challenge}</p></section>
+    <section class="split row">
+      <h2>What we delivered</h2>
+      <div>
+        <p>{delivered}</p>
+        {highlight && <ul class="ticks">{highlight.highlights.map((h: string) => <li>{h.replace(/ & /g, ' and ')}</li>)}</ul>}
+        {slug === 'ble-agriculture-sensor-platform' && <img src="/images/projects/project-cattle-wearable.webp" width="646" height="397" alt="Sensor unit in a blue and red case, fitted to a woven strap" loading="lazy" />}
+      </div>
+    </section>
+    <section class="split row"><h2>Technology</h2><p class="muted">{project.tech.join(', ')}</p></section>
+  </article>
+  <section class="band band-mist">
+    <div class="wrap">
+      <div class="section-head"><h2>Related projects</h2></div>
+      <div class="grid grid-2">{related.map((p) => <ProjectCard project={p} title={tidy(p.title)} />)}</div>
+      <div class="btn-row"><a class="btn btn-quiet" href="/projects">View all projects</a></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .page-head h1 { max-width: 52rem; }
+  .panel { background: var(--mist); border-radius: var(--radius); padding: 1rem; margin-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+  .row { padding-block: clamp(2.25rem, 4vw, 3.25rem); row-gap: 1rem; }
+  .grid { row-gap: 3rem; }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row:last-child { padding-bottom: var(--band); }
+  .row h2 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem); }
+  .row p, .row ul { max-width: 42rem; }
+  .row ul { margin-top: 1.75rem; }
+  .row img { margin-top: 2.25rem; border-radius: var(--radius); }
+</style>

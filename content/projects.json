@@ -1,0 +1,412 @@
+{
+  "page": {
+    "title": "Our Work",
+    "intro": [
+      "From wireless protocol stacks and custom firmware to full IoT platforms and embedded payment terminals - a selection of what the NDS team delivers.",
+      "Each project is built end-to-end by our in-house team across firmware, hardware, cloud, and mobile."
+    ],
+    "linkLabel": "Learn More",
+    "cta": {
+      "title": "Have a Project in Mind?",
+      "text": "Tell us what you're building and we'll tell you how we can help.",
+      "button": {
+        "label": "Start a Conversation",
+        "to": "/contact"
+      }
+    }
+  },
+  "detailPage": {
+    "back": "All Projects",
+    "headings": {
+      "challenge": "Challenge",
+      "delivered": "Delivered",
+      "tech": "Technologies & Stack"
+    },
+    "cta": {
+      "title": "Building Something Similar?",
+      "text": "Tell us about your project and we'll show you how we can help.",
+      "buttons": [
+        {
+          "label": "Talk to Us",
+          "to": "/contact"
+        },
+        {
+          "label": "See More Projects",
+          "to": "/projects"
+        }
+      ]
+    },
+    "notFound": {
+      "title": "Project Not Found",
+      "button": "Back to Projects"
+    }
+  },
+  "projects": [
+    {
+      "slug": "ezlopi-iot-platform",
+      "route": "/projects/ezlopi-iot-platform",
+      "title": "EzloPi - Open-Source IoT Development Platform",
+      "shortDescription": "Open-source ESP32 IoT platform with firmware, cloud integration, device provisioning, automation workflows, and user-facing controls.",
+      "challenge": "Build a fully open-source ESP32-based IoT development platform with device firmware, cloud connectivity, visual automation, and user-facing controls. The system needed to support rapid prototyping, smart home projects, sensor integration, automation rules, and scalable device-cloud communication.",
+      "delivered": "Delivered a complete IoT platform including ESP32 firmware, device provisioning, cloud integration, automation logic, and user control interfaces. The platform enables developers and users to connect sensors, actuators, and smart home devices while building automation workflows through a flexible software stack.",
+      "tech": [
+        "ESP32",
+        "IoT Platform",
+        "Embedded Firmware",
+        "Cloud Integration",
+        "MQTT",
+        "REST API",
+        "Device Provisioning",
+        "Automation Engine",
+        "Smart Home",
+        "Sensor Integration",
+        "Actuator Control",
+        "Open Source",
+        "Web App",
+        "Mobile App",
+        "MeshBot"
+      ],
+      "image": "/assets/ezlopi-DfveHhtk.webp",
+      "imageAlt": "EzloPi Platform"
+    },
+    {
+      "slug": "mini-pos",
+      "route": "/projects/mini-pos",
+      "title": "Mini PoS",
+      "shortDescription": "Compact payment terminal solution with EMV card transactions, dynamic QR payments, TMS, OTA updates, Nepali audio prompts, and peripheral management.",
+      "challenge": "Build a compact payment terminal application capable of supporting multiple transaction flows and terminal services. The project included payment application development, EMV card transactions, QR payment integration, Terminal Management System support, OTA updates, Nepali audio transaction feedback, display management, and peripheral control.",
+      "delivered": "Delivered a complete Mini PoS payment terminal solution in optimized working condition. The system supports EMV card payments through tap/contactless and dip/chip flows, dynamic QR payments for systems such as Fonepay and NepalPay, TMS integration, OTA update support, Nepali audio prompts for transaction status, display flow management, and peripheral handling for card reader, keypad, speaker, printer, connectivity, and system indicators.",
+      "tech": [
+        "ISO8583",
+        "PoS",
+        "Payment Terminal",
+        "Embedded Linux",
+        "EMV",
+        "NFC",
+        "Contactless Payment",
+        "Chip Card",
+        "Tap to Pay",
+        "Dip Transaction",
+        "Visa",
+        "Mastercard",
+        "UnionPay",
+        "Dynamic QR",
+        "Fonepay",
+        "NepalPay",
+        "TMS",
+        "Terminal Management System",
+        "OTA Updates",
+        "Payment Application",
+        "Card Reader",
+        "Keypad Management",
+        "Display Management",
+        "Speaker Integration",
+        "Nepali Audio",
+        "Peripheral Management",
+        "Receipt Printer",
+        "Secure Payment Flow"
+      ],
+      "image": "/assets/mpos-CqelNUbH.webp",
+      "imageAlt": "Mini PoS Payment Terminal"
+    },
+    {
+      "slug": "addressable-audio-reactive-lighting",
+      "route": "/projects/addressable-audio-reactive-lighting",
+      "title": "Addressable Audio Reactive Lighting",
+      "shortDescription": "Custom WLED firmware with FFT-based audio reactivity, extended effects, microphone and line-in support, web/mobile control, and OTA updates.",
+      "challenge": "Develop a highly customized audio-reactive addressable LED lighting system that responds to music and sound in real time. The system required multiple lighting effects, configurable color palettes, microphone and line-in support, wireless control, and smooth real-time performance.",
+      "delivered": "Delivered a custom WLED firmware build with audio-reactive FFT processing, extended lighting effects, microphone input, line-in support, WiFi-based control through web UI and mobile app, and OTA update capability. The system enables dynamic lighting scenes that react instantly to audio input while remaining user-configurable.",
+      "tech": [
+        "WLED",
+        "Addressable LEDs",
+        "Audio Reactive Lighting",
+        "FFT Processing",
+        "ESP32",
+        "LED Effects",
+        "RGB Lighting",
+        "Microphone Input",
+        "Line-In Audio",
+        "WiFi Control",
+        "Web UI",
+        "Mobile App",
+        "OTA Updates",
+        "Real-Time Processing"
+      ],
+      "image": "/assets/addressable_lights-KXBoIxNO.webp",
+      "imageAlt": "Audio Reactive Lighting"
+    },
+    {
+      "slug": "ble-mesh-smart-lighting",
+      "route": "/projects/ble-mesh-smart-lighting",
+      "title": "BLE Mesh Smart Lighting Ecosystem",
+      "shortDescription": "Custom BLE Mesh lighting stack with ESP32 light nodes, WiFi gateway bridge, mobile provisioning, group control, scenes, and OTA updates.",
+      "challenge": "Design and build a complete BLE Mesh lighting ecosystem from the ground up, including custom firmware for mesh light nodes, a gateway to bridge the mesh to WiFi, and a companion mobile app. The goal was to build most of the stack in-house rather than depending heavily on third-party mesh middleware.",
+      "delivered": "Delivered fully custom BLE Mesh firmware for ESP32 and ESP32-C3 light nodes using ESP-IDF. The firmware implements mesh provisioning, node configuration, group addressing, and lighting control models. An ESP32-S3 gateway bridges the BLE Mesh network to WiFi and exposes a local API for the companion mobile app. The app supports node provisioning, individual and group light control, scene management, and OTA updates across the mesh.",
+      "tech": [
+        "BLE Mesh",
+        "Bluetooth Low Energy",
+        "ESP32",
+        "ESP32-C3",
+        "ESP32-S3",
+        "ESP-IDF",
+        "Smart Lighting",
+        "Mesh Provisioning",
+        "Group Addressing",
+        "Local API",
+        "Gateway Firmware",
+        "Mobile App",
+        "OTA Updates",
+        "Scene Management",
+        "Custom Protocol Stack"
+      ],
+      "image": "/assets/ble_mesh-D-s8d0d9.webp",
+      "imageAlt": "BLE Mesh Smart Lighting Ecosystem"
+    },
+    {
+      "slug": "matter-over-thread-smart-lighting",
+      "route": "/projects/matter-over-thread-smart-lighting",
+      "title": "Matter-over-Thread Smart Lighting Ecosystem",
+      "shortDescription": "End-to-end Matter-over-Thread lighting system with ESP32-H2 luminaires, Thread Border Router gateway, BLE commissioning, and mobile apps.",
+      "challenge": "Design a complete end-to-end Matter-over-Thread smart lighting product, including RGBTW luminaire firmware, a dedicated Thread Border Router gateway, and a companion mobile app. The system needed to work as one cohesive ecosystem with commissioning, control, scheduling, scenes, and updates.",
+      "delivered": "Delivered ESP32-H2 luminaire firmware with full RGBTW color and tunable white control, Matter-over-Thread stack integration, and BLE commissioning. Also delivered an ESP32-S3 + ESP32-H2 co-processor gateway acting as a Thread Border Router, bridging the Thread mesh to WiFi and hosting a local WebSocket API for real-time control. The companion iOS and Android app supports device control, scene management, scheduling, and OTA updates across the ecosystem.",
+      "tech": [
+        "Matter",
+        "Thread",
+        "Matter-over-Thread",
+        "ESP32-H2",
+        "ESP32-S3",
+        "Thread Border Router",
+        "RGBTW Lighting",
+        "Tunable White",
+        "BLE Commissioning",
+        "WebSocket API",
+        "Smart Lighting",
+        "Mobile App",
+        "OTA Updates",
+        "WiFi Bridge",
+        "Embedded Firmware"
+      ],
+      "image": "/assets/matter_thread-BD7yhUDo.webp",
+      "imageAlt": "Matter-over-Thread Smart Lighting Ecosystem"
+    },
+    {
+      "slug": "ble-agriculture-sensor-platform",
+      "route": "/projects/ble-agriculture-sensor-platform",
+      "title": "Low-Power BLE Agriculture Sensor Platform",
+      "shortDescription": "Custom PCB-based BLE sensing platform with IMU, thermistor, FreeRTOS firmware, BLE gateway, cloud pipeline, and farmer dashboard.",
+      "challenge": "Build an ultra-low-power embedded sensing platform for agriculture use cases using a custom PCB with IMU and thermistor sensing. The system needed to collect field data, preserve battery life, communicate through BLE, and connect to a cloud pipeline with a farmer-facing dashboard.",
+      "delivered": "Delivered firmware for a custom low-power sensing device using FreeRTOS and adaptive duty-cycling to extend battery life. The solution included BLE communication, BLE gateway integration, cloud data pipeline, and dashboard support for farmer-facing monitoring. The system was optimized for low-power operation, reliable sensing, and practical field deployment.",
+      "tech": [
+        "BLE",
+        "BLE Gateway",
+        "IMU",
+        "Thermistor",
+        "FreeRTOS",
+        "Low-Power Design",
+        "Custom PCB",
+        "Agriculture IoT",
+        "Sensor Node",
+        "Cloud Pipeline",
+        "Farmer Dashboard",
+        "Battery Optimization",
+        "Embedded Firmware",
+        "Data Monitoring"
+      ],
+      "image": "/assets/project-cattle-wearable-COHmnrLD.webp",
+      "imageAlt": "BLE Agriculture Sensor Platform"
+    },
+    {
+      "slug": "custom-zigbee-coordinator-gateway",
+      "route": "/projects/custom-zigbee-coordinator-gateway",
+      "title": "Custom Zigbee Coordinator Gateway",
+      "shortDescription": "ESP8266/Tasmota-based Zigbee coordinator gateway with MQTT cloud bridge, large-network support, and OTA update workflows.",
+      "challenge": "Build a custom Zigbee coordinator gateway that integrates with a European smart home cloud platform. The system needed to support large Zigbee device networks, stable coordinator behavior, cloud communication, and robust OTA update support for connected devices.",
+      "delivered": "Delivered an ESP8266-based gateway running Tasmota firmware as a Zigbee coordinator. The gateway bridges Zigbee device networks to the client cloud through MQTT and supports OTA update workflows for connected Zigbee devices. The final system provides reliable device onboarding, control, monitoring, and large-network operation.",
+      "tech": [
+        "Zigbee",
+        "Zigbee Coordinator",
+        "Tasmota",
+        "ESP8266",
+        "MQTT",
+        "Smart Home Gateway",
+        "OTA Updates",
+        "IoT Gateway",
+        "Cloud Integration",
+        "Device Provisioning",
+        "Wireless Mesh",
+        "Home Automation",
+        "Embedded Firmware"
+      ],
+      "image": "/assets/zigbee_iii-CTKBHtXt.webp",
+      "imageAlt": "Zigbee Coordinator Gateway"
+    },
+    {
+      "slug": "resistance-array-signal-processing",
+      "route": "/projects/resistance-array-signal-processing",
+      "title": "Resistance Array Signal Processing for Disease Detection",
+      "shortDescription": "Firmware and signal-processing pipeline for extracting weak resistance changes from a sensor array using filtering and measurement optimization.",
+      "challenge": "Develop firmware and signal-processing logic to read extremely weak resistance changes from a sensor array used for disease-detection research. The key technical challenge was extracting meaningful signal variations from noisy resistance data while maintaining reliable acquisition, filtering, and interpretation.",
+      "delivered": "Delivered firmware-level resistance array acquisition, signal filtering, processing, and weak-signal extraction logic. The system was optimized to identify subtle changes in resistance patterns and convert raw sensor readings into usable processed signals. The work focused on clean measurement, filtering stability, signal quality, and reliable data extraction for downstream analysis.",
+      "tech": [
+        "Sensor Array",
+        "Resistance Measurement",
+        "Signal Processing",
+        "Weak Signal Extraction",
+        "Filtering",
+        "Embedded Firmware",
+        "ADC",
+        "Data Acquisition",
+        "Medical Device Firmware",
+        "Biosensor Interface",
+        "Noise Reduction",
+        "Pattern Detection",
+        "Real-Time Processing"
+      ],
+      "image": "/assets/project-health-device-qdhGB0bp.webp",
+      "imageAlt": "Resistance Array Signal Processing"
+    },
+    {
+      "slug": "ev-charging-smart-plug",
+      "route": "/projects/ev-charging-smart-plug",
+      "title": "Smart Plug for EV Charging Infrastructure",
+      "shortDescription": "Tasmota-based smart plug with AWS IoT Core integration, remote switching, and cloud-side EV charging management and scheduling.",
+      "challenge": "Build a smart plug that could be seamlessly controlled and monitored remotely - with smooth cloud integration, reliable switching, and business logic for EV charging management handled on the backend.",
+      "delivered": "Customized Tasmota firmware for the smart plug hardware, enabling reliable WiFi connectivity and responsive remote control via AWS IoT Core. Charging control logic, scheduling, and business rules were implemented as cloud-side services on AWS IoT Core, with a companion mobile app providing the end-user interface.",
+      "tech": [
+        "Tasmota",
+        "ESP8266",
+        "AWS IoT Core",
+        "WiFi",
+        "MQTT",
+        "Custom Firmware",
+        "Remote Switching",
+        "Cloud Integration",
+        "Mobile App",
+        "EV Charging"
+      ],
+      "image": "/assets/ev_plug-axND_OPW.webp",
+      "imageAlt": "EV Smart Plug"
+    },
+    {
+      "slug": "rs485-smart-shade-controller",
+      "route": "/projects/rs485-smart-shade-controller",
+      "title": "10-Channel RS485 Smart Shade Controller",
+      "shortDescription": "Dual-MCU shade motor controller with ESP32-S3 network layer, STM32 motor drivers, RS485 interface, REST/WebSocket API, and full end-to-end OTA.",
+      "challenge": "Build a production-grade shade motor controller capable of managing 10 RS485 motors individually and in groups over a local network - with Ethernet and WiFi support, a rich control API, and OTA update capability for every microcontroller in the system.",
+      "delivered": "A two-tier multi-MCU architecture purpose-built for reliability and scalability. The network tier runs on ESP32-S3 (ESP-IDF), hosting a WebSocket server and a comprehensive REST API. The motor control tier uses two STM32 Cortex-M4 microcontrollers, each dedicated to 5 channels over RS485. OTA is handled end-to-end: the ESP32-S3 updates itself and orchestrates firmware upgrades for both STM32s over SPI.",
+      "tech": [
+        "ESP32-S3",
+        "ESP-IDF",
+        "STM32 Cortex-M4",
+        "RS485",
+        "SPI",
+        "UART",
+        "WebSocket Server",
+        "REST API",
+        "Ethernet",
+        "WiFi",
+        "Multi-MCU",
+        "OTA Orchestration"
+      ],
+      "image": "/assets/shade_control-Bz9fRCLE.webp",
+      "imageAlt": "10-Channel RS485 Smart Shade Controller"
+    },
+    {
+      "slug": "tablet-based-smart-thermostat",
+      "route": "/projects/tablet-based-smart-thermostat",
+      "title": "Tablet-Based Smart Thermostat",
+      "shortDescription": "Wall-tablet thermostat system with ESP32-S3 controller firmware, serial app bridge, and 60 GHz radar-based occupancy detection.",
+      "challenge": "Build the embedded firmware side of a tablet-based thermostat system. The project required bridging a custom ESP32-S3 hardware module with a thermostat app running on a wall-mounted tablet over serial communication, while adding intelligent occupancy-aware behavior using a 60 GHz radar sensor.",
+      "delivered": "Delivered ESP32-S3 firmware using ESP-IDF to act as the hardware controller for the thermostat system. The firmware communicates bidirectionally with the tablet-hosted thermostat app over a reliable serial protocol. A 60 GHz mmWave radar sensor was integrated for human presence detection, allowing the thermostat to automatically adjust behavior when the space is occupied or vacant.",
+      "tech": [
+        "Smart Thermostat",
+        "ESP32-S3",
+        "ESP-IDF",
+        "Embedded Firmware",
+        "Serial Communication",
+        "Tablet App",
+        "60 GHz Radar",
+        "mmWave Sensor",
+        "Occupancy Detection",
+        "HVAC Control",
+        "Presence Detection",
+        "Energy Optimization"
+      ],
+      "image": "/assets/thermostats-8gGSG0Vl.webp",
+      "imageAlt": "Tablet-Based Smart Thermostat"
+    },
+    {
+      "slug": "esp-now-remote",
+      "route": "/projects/esp-now-remote",
+      "title": "Ultra-Low-Power ESP-NOW Remote",
+      "shortDescription": "Coin-cell-powered ESP-NOW remote with deep-sleep operation, instant peer-to-peer command transmission, and months-long battery life.",
+      "challenge": "Design a coin-cell-powered wireless remote that can run for months on a single battery. The system required aggressive power management while maintaining instant and reliable command transmission without the overhead of WiFi association or BLE pairing.",
+      "delivered": "Delivered ESP32-based firmware using ESP-IDF and ESP-NOW for direct peer-to-peer wireless communication. The remote remains in deep sleep for most of its lifetime, wakes only on button press, transmits the command within milliseconds, and returns to deep sleep immediately. Optimized power sequencing and a minimal boot path enabled battery life measured in months.",
+      "tech": [
+        "ESP-NOW",
+        "ESP32",
+        "ESP-IDF",
+        "Ultra-Low Power",
+        "Coin Cell Battery",
+        "Deep Sleep",
+        "Wireless Remote",
+        "GPIO Wake",
+        "Peer-to-Peer Communication",
+        "Low-Latency Control",
+        "Power Optimization",
+        "Embedded Firmware"
+      ],
+      "image": "/assets/remote-BjBiuhtG.webp",
+      "imageAlt": "Ultra-Low-Power ESP-NOW Remote"
+    },
+    {
+      "slug": "universal-ir-rf-blaster",
+      "route": "/projects/universal-ir-rf-blaster",
+      "title": "Universal IR & RF Blaster",
+      "shortDescription": "ESP32-S3 universal remote hub with raw IR capture, multi-protocol replay, 433 MHz RF transmission, and WiFi-based smart-home control.",
+      "challenge": "Build a single device that can learn and replicate IR signals from any remote control - regardless of brand, appliance type, or IR protocol - and also transmit RF signals, effectively replacing every remote in a home or commercial space.",
+      "delivered": "ESP32-S3 firmware with a raw IR signal capture and decode pipeline supporting all major IR protocols (NEC, Samsung, Sony, RC5, RC6, and raw arbitrary waveforms). RF transmission support added for 433 MHz/315 MHz protocols. The device acts as a universal remote hub, controllable via WiFi, making any IR or RF appliance smart-home-ready.",
+      "tech": [
+        "ESP32-S3",
+        "ESP-IDF",
+        "IR Capture & Replay",
+        "Multi-Protocol IR",
+        "NEC",
+        "Sony",
+        "RC5",
+        "RF 433MHz",
+        "Raw Waveform",
+        "WiFi",
+        "Universal Remote",
+        "Smart Home"
+      ],
+      "image": "/assets/ir_rf-DJqjwdPR.webp",
+      "imageAlt": "Universal IR & RF Blaster"
+    },
+    {
+      "slug": "rental-space-intelligence-sensor",
+      "route": "/projects/rental-space-intelligence-sensor",
+      "title": "Rental Space Intelligence Sensor",
+      "shortDescription": "ESP32-S3 all-in-one property sensor with PM2.5/AQI, CO2, 60 GHz radar presence, UWB indoor positioning, and noise and vape detection.",
+      "challenge": "Build an all-in-one sensing device for short-term rental properties that can detect air quality degradation, noise disturbances, smoking/vaping, occupancy violations, and provide precise indoor positioning - all in a single, unobtrusive unit.",
+      "delivered": "ESP32-S3 firmware integrating a full sensor suite: PM1.0/2.5/5.0/10 particulate matter sensor with real-time AQI computation, CO2 sensor, temperature and humidity monitoring, 60 GHz mmWave radar for human presence detection, UWB for indoor positioning, and a microphone array for noise, vape, and marijuana detection via audio signature analysis.",
+      "tech": [
+        "ESP32-S3",
+        "ESP-IDF",
+        "PM2.5/AQI",
+        "CO2 Sensor",
+        "60GHz Radar",
+        "UWB Positioning",
+        "Microphone Array",
+        "Audio Analysis",
+        "Occupancy Detection",
+        "Indoor Positioning",
+        "Air Quality",
+        "Noise Detection",
+        "Property Monitoring"
+      ],
+      "image": "/assets/rental-BAqqMuAT.webp",
+      "imageAlt": "Rental Space Intelligence Sensor"
+    }
+  ]
+}

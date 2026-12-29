@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, contact } from '../lib/content';
+const api = site.forms.contact;
+const map = 'https://www.google.com/maps/search/?api=1&query=Nepal+Digital+Systems+Pvt.+Ltd.';
+---
+<Base title="Contact" description="Email, call or message Nepal Digital Systems in Lalitpur, Nepal, or send us a note about the product you are building." closing={false}>
+  <div class="wrap page">
+    <div>
+      <h1>Talk to us about your product</h1>
+      <p class="lead">Describe the product and where it stands today. An engineer will help you work out the next step.</p>
+      <dl>
+        <div><dt>Email</dt><dd><a class="link" href={`mailto:${contact.email}`}>{contact.email}</a></dd></div>
+        <div><dt>Phone</dt>{contact.phones.map((p: any) => <dd><a class="link" href={`tel:${p.dial}`}>{p.display}</a></dd>)}</div>
+        <div><dt>WhatsApp</dt><dd><a class="link" href={contact.whatsappHref} rel="noopener">Chat with us</a></dd></div>
+        <div><dt>Office</dt><dd><address>{contact.address.map((l: string) => <>{l}<br /></>)}</address><a class="link" href={map} rel="noopener">Open in Google Maps</a></dd></div>
+      </dl>
+    </div>
+    <div>
+      <h2>Send a message</h2>
+      <form id="contact-form" method="post" novalidate data-endpoint={api.endpoint} data-subject={api.fixedValues.subject}>
+        <div class="field">
+          <label for="name">Your name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-error" />
+          <p class="error" id="name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error" />
+          <p class="error" id="email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="7" required aria-describedby="message-error"></textarea>
+          <p class="error" id="message-error" hidden></p>
+        </div>
+        <noscript><p>This form needs JavaScript. Please email <a class="link" href={`mailto:${contact.email}`}>{contact.email}</a> instead.</p></noscript>
+        <button class="btn" type="submit" disabled>Send message</button>
+        <p class="error" id="form-error" role="alert"><span hidden>Your message could not be sent. Please try again, email <a href={`mailto:${contact.email}`}>{contact.email}</a> or call <a href={`tel:${contact.phones[0].dial}`}>{contact.phones[0].display}</a>.</span></p>
+      </form>
+      <div id="sent" tabindex="-1" hidden>
+        <p class="lead">Your message has been sent. Thank you for getting in touch.</p>
+      </div>
+    </div>
+  </div>
+</Base>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#contact-form')!;
+  const button = form.querySelector<HTMLButtonElement>('button')!;
+  const failure = form.querySelector<HTMLElement>('#form-error span')!;
+  const sent = document.querySelector<HTMLElement>('#sent')!;
+  const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('input, textarea')];
+  const missing: Record<string, string> = { name: 'Enter your name.', email: 'Enter your email address.', message: 'Enter a message.' };
+
+  const check = (f: HTMLInputElement | HTMLTextAreaElement) => {
+    const text = !f.value.trim() ? missing[f.name]
+      : f.validity.typeMismatch ? 'Enter a valid email address, such as name@example.com.' : '';
+    const note = document.getElementById(`${f.name}-error`)!;
+    note.textContent = text;
+    note.hidden = !text;
+    if (text) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
+    return !text;
+  };
+  // Once a field is marked wrong, clear the error as soon as it is fixed.
+  fields.forEach((f) => f.addEventListener('input', () => { if (f.hasAttribute('aria-invalid')) check(f); }));
+
+  let sending = false;
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (sending) return;
+    failure.hidden = true;
+    const wrong = fields.filter((f) => !check(f));
+    if (wrong.length) { wrong[0].focus(); return; }
+
+    sending = true;
+    button.setAttribute('aria-disabled', 'true');
+    button.textContent = 'Sending…';
+    try {
+      const body = { ...Object.fromEntries(fields.map((f) => [f.name, f.value.trim()])), subject: form.dataset.subject };
+      const res = await fetch(form.dataset.endpoint!, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(body),
+        signal: AbortSignal.timeout(20000),
+      });
+      if (!res.ok) throw new Error(`Contact form: ${res.status}`);
+      form.reset();
+      form.hidden = true;
+      sent.hidden = false;
+      sent.focus();
+    } catch (err) {
+      console.error(err);
+      failure.hidden = false;
+    } finally {
+      sending = false;
+      button.removeAttribute('aria-disabled');
+      button.textContent = 'Send message';
+    }
+  });
+  button.disabled = false;
+</script>
+<style>
+  .page { display: grid; gap: 3.5rem clamp(3rem, 8vw, 7rem); padding-block: clamp(3.5rem, 7vw, 6.5rem) var(--band); }
+  @media (min-width: 900px) { .page { grid-template-columns: 1fr 1fr; align-items: start; } }
+  .lead { margin-top: 1.5rem; }
+  dl { margin-top: clamp(2.25rem, 4vw, 3rem); border-bottom: 1px solid var(--line); }
+  dl div { display: grid; grid-template-columns: 7rem 1fr; gap: .35rem 1rem; padding-block: 1.1rem; border-top: 1px solid var(--line); }
+  dt { color: var(--slate); }
+  dd { grid-column: 2; overflow-wrap: anywhere; }
+  @media (max-width: 480px) { dl div { grid-template-columns: 1fr; } dd { grid-column: 1; } }
+  address { font-style: normal; margin-bottom: .35rem; }
+  h2 { font-size: clamp(1.5rem, 1.3rem + 0.7vw, 1.875rem); }
+  form { display: grid; gap: 1.5rem; margin-top: 1.75rem; }
+  form[hidden] { display: none; }
+  .btn { justify-self: start; }
+  .btn[aria-disabled] { opacity: .7; cursor: progress; }
+  .error { color: #a1282d; font-size: var(--t-sm); line-height: 1.5; }
+  .field [aria-invalid] { border-color: #a1282d; }
+  #form-error:not(:has(span:not([hidden]))) { margin-top: -1.5rem; }
+  #sent { outline: none; }
+  #sent .lead { margin-top: 1.25rem; }
+</style>

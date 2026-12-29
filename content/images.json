@@ -1,0 +1,912 @@
+[
+  {
+    "file": "/images/team/Rikendai_workshop.webp",
+    "original": "/assets/Rikendai_workshop-CAm8ogO_.webp",
+    "width": 600,
+    "height": 278,
+    "transparent": false,
+    "subject": "Person in cap and headset coding at a desk with several screens and circuit boards",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/about-office.webp",
+    "original": "/assets/about-office-Y_o4a7gA.webp",
+    "width": 1400,
+    "height": 647,
+    "transparent": false,
+    "subject": "Office desk with monitors and laptops running terminals, cables and tubular devices",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/projects/addressable_lights.webp",
+    "original": "/assets/addressable_lights-KXBoIxNO.webp",
+    "width": 1536,
+    "height": 1024,
+    "transparent": false,
+    "subject": "Desk setup with RGB LED strips, spectrum display and phone lighting app (audio-reactive lighting)",
+    "quality": "usable",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/misc/background-tabs.webp",
+    "original": "/assets/background-tabs-frCc0OXb.webp",
+    "width": 1088,
+    "height": 1632,
+    "transparent": false,
+    "subject": "Abstract blue network lines and dots",
+    "quality": "weak",
+    "kind": "stock-looking"
+  },
+  {
+    "file": "/images/projects/ble_mesh.webp",
+    "original": "/assets/ble_mesh-D-s8d0d9.webp",
+    "width": 1536,
+    "height": 1024,
+    "transparent": false,
+    "subject": "Bulbs, router and phone app linked by mesh lines, with baked-in text \"BLE Mesh Smart Lighting Ecosystem\"",
+    "quality": "weak",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/misc/career-card-background.png",
+    "original": "/assets/career-card-background-t94alXJu.png",
+    "width": 1200,
+    "height": 243,
+    "transparent": false,
+    "subject": "Abstract network banner with black corners baked in",
+    "quality": "weak",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/misc/careers-hero.webp",
+    "original": "/assets/careers-hero-Djoc4m2Q.webp",
+    "width": 1920,
+    "height": 419,
+    "transparent": false,
+    "subject": "Isometric blue illustration of desks and laptops, cropped",
+    "quality": "weak",
+    "kind": "stock-looking"
+  },
+  {
+    "file": "/images/clients/agrobotix.png",
+    "original": "/assets/company-logos/agrobotix.png",
+    "width": 200,
+    "height": 200,
+    "transparent": false,
+    "subject": "Agrobotics Nepal (client; leaf mark, opaque white background)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/canary.png",
+    "original": "/assets/company-logos/canary.png",
+    "width": 300,
+    "height": 73,
+    "transparent": true,
+    "subject": "Canary Health (client; dark text, for light backgrounds)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/e-design.png",
+    "original": "/assets/company-logos/e-design.png",
+    "width": 294,
+    "height": 88,
+    "transparent": true,
+    "subject": "eDesign Global (client; black, for light backgrounds)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/epal-new.png",
+    "original": "/assets/company-logos/epal-new.png",
+    "width": 160,
+    "height": 51,
+    "transparent": true,
+    "subject": "Epal Technologies, E-PAL (client; very small)",
+    "quality": "weak",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/ezlo-innovation.png",
+    "original": "/assets/company-logos/ezlo-innovation.png",
+    "width": 480,
+    "height": 323,
+    "transparent": true,
+    "subject": "Ezlo Innovation (client; dark text, for light backgrounds)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/hypnotik.png",
+    "original": "/assets/company-logos/hypnotik.png",
+    "width": 328,
+    "height": 60,
+    "transparent": true,
+    "subject": "Hypnotik LLC (client; gradient)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/shikha.png",
+    "original": "/assets/company-logos/shikha.png",
+    "width": 512,
+    "height": 106,
+    "transparent": true,
+    "subject": "Shikha Tech (client; orange and navy, for light backgrounds)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/smaho.png",
+    "original": "/assets/company-logos/smaho.png",
+    "width": 240,
+    "height": 78,
+    "transparent": true,
+    "subject": "SMAHO GmbH (client; white, for dark backgrounds)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/sol-new.png",
+    "original": "/assets/company-logos/sol-new.png",
+    "width": 500,
+    "height": 500,
+    "transparent": true,
+    "subject": "Sol Shades Global (client; orange and black, for light backgrounds)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/projects/ev_plug.webp",
+    "original": "/assets/ev_plug-axND_OPW.webp",
+    "width": 1008,
+    "height": 1146,
+    "transparent": false,
+    "subject": "White EU smart plug beside phone EV charging app; baked-in \"AWS IoT Core\" label",
+    "quality": "usable",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/projects/ezlopi.webp",
+    "original": "/assets/ezlopi-DfveHhtk.webp",
+    "width": 1536,
+    "height": 1024,
+    "transparent": false,
+    "subject": "Exploded view of a small touch device and PCB on wood, with bulb, thermostat and phone app (EzloPi)",
+    "quality": "strong",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/team/founder-lomas.webp",
+    "original": "/assets/founder-lomas-RZjhpFlw.webp",
+    "width": 400,
+    "height": 440,
+    "transparent": false,
+    "subject": "Studio portrait captioned on the site as Lomas Subedi, Founder & CEO",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/projects/ir_rf.webp",
+    "original": "/assets/ir_rf-DJqjwdPR.webp",
+    "width": 1024,
+    "height": 1536,
+    "transparent": false,
+    "subject": "Round black IR/RF hub with remotes, phone and baked-in labels",
+    "quality": "usable",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/projects/matter_thread.webp",
+    "original": "/assets/matter_thread-BD7yhUDo.webp",
+    "width": 1536,
+    "height": 1024,
+    "transparent": false,
+    "subject": "Ceiling light, Matter hub and phones on dark background, baked-in Thread/Matter/BLE text",
+    "quality": "weak",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/projects/mpos.webp",
+    "original": "/assets/mpos-CqelNUbH.webp",
+    "width": 1448,
+    "height": 1054,
+    "transparent": false,
+    "subject": "White payment terminal showing a QR payment, with card; baked-in feature labels and payment-brand logos",
+    "quality": "usable",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/team/nds-lab-workspace.webp",
+    "original": "/assets/nds-lab-workspace-DA9LCPQL.webp",
+    "width": 600,
+    "height": 270,
+    "transparent": false,
+    "subject": "People playing a block-stacking game (file name is misleading)",
+    "quality": "weak",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-lab-workspace1.jpg",
+    "original": "/assets/nds-lab-workspace1-DhyOFQfR.jpg",
+    "width": 480,
+    "height": 216,
+    "transparent": false,
+    "subject": "Dim desk with oscilloscope, laptop and monitor showing code",
+    "quality": "weak",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-lab-workspace2.jpg",
+    "original": "/assets/nds-lab-workspace2-DgdwSbJX.jpg",
+    "width": 480,
+    "height": 216,
+    "transparent": false,
+    "subject": "Energy meter wired to contactors and breakers, laptop dashboard showing voltage and current",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-lab-workspace3.jpg",
+    "original": "/assets/nds-lab-workspace3-D2qRejSB.jpg",
+    "width": 162,
+    "height": 360,
+    "transparent": false,
+    "subject": "Hand holding a small round device over a laptop keyboard",
+    "quality": "weak",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-lab-workspace4.webp",
+    "original": "/assets/nds-lab-workspace4-B_-7Uc5Q.webp",
+    "width": 480,
+    "height": 273,
+    "transparent": false,
+    "subject": "Wired controller box, bench power supply and laptop dashboard",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-lab-workspace5.webp",
+    "original": "/assets/nds-lab-workspace5-Bd9LTcqM.webp",
+    "width": 480,
+    "height": 277,
+    "transparent": false,
+    "subject": "Person presenting beside a monitor with a BLE mesh slide",
+    "quality": "weak",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-life-1.webp",
+    "original": "/assets/nds-life-1-Vkptdja9.webp",
+    "width": 600,
+    "height": 339,
+    "transparent": false,
+    "subject": "Two people working through a sensor-node diagram on a whiteboard",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-life-2.webp",
+    "original": "/assets/nds-life-2-CkZzWmuX.webp",
+    "width": 600,
+    "height": 364,
+    "transparent": false,
+    "subject": "Person leaning over a desk with log output, laptop and dev boards",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-life-3.webp",
+    "original": "/assets/nds-life-3-ld8RwNM1.webp",
+    "width": 600,
+    "height": 336,
+    "transparent": false,
+    "subject": "People at laptops in the office, one looking at the camera",
+    "quality": "weak",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-life-4.webp",
+    "original": "/assets/nds-life-4-BffPhoSt.webp",
+    "width": 600,
+    "height": 1299,
+    "transparent": false,
+    "subject": "Dim evening group dinner at a long table, portrait format",
+    "quality": "weak",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-life-5.webp",
+    "original": "/assets/nds-life-5-C0QUi35L.webp",
+    "width": 1252,
+    "height": 2710,
+    "transparent": false,
+    "subject": "Group around an outdoor table under string lights, portrait format",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/brand/nds-logo.png",
+    "original": "/assets/nds-logo-CxAQI4VM.png",
+    "width": 623,
+    "height": 311,
+    "transparent": true,
+    "subject": "NDS logo, navy and grey lettering",
+    "quality": "strong",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/team/nds-team-event-1.webp",
+    "original": "/assets/nds-team-event-1-D1f5r2S6.webp",
+    "width": 600,
+    "height": 270,
+    "transparent": false,
+    "subject": "Workbench with meter, multimeter, power supply and wiring (file name is misleading)",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-team-event-2.webp",
+    "original": "/assets/nds-team-event-2-Lddma_1c.webp",
+    "width": 600,
+    "height": 270,
+    "transparent": false,
+    "subject": "Person working on wired electronics beside a laptop",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-team-group-1.webp",
+    "original": "/assets/nds-team-group-1-pIidY0bo.webp",
+    "width": 1200,
+    "height": 554,
+    "transparent": false,
+    "subject": "Large group posing in front of a pagoda temple",
+    "quality": "strong",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-team-group-2.webp",
+    "original": "/assets/nds-team-group-2-Ct1FRiH2.webp",
+    "width": 1200,
+    "height": 554,
+    "transparent": false,
+    "subject": "Group posing in front of a bus on an outing",
+    "quality": "strong",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-team-meeting.webp",
+    "original": "/assets/nds-team-meeting-qPXxcv1B.webp",
+    "width": 600,
+    "height": 450,
+    "transparent": false,
+    "subject": "Two people at computers with a breadboard circuit and notebook in the foreground",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-team-photo.webp",
+    "original": "/assets/nds-team-photo-C9tkqSr5.webp",
+    "width": 900,
+    "height": 675,
+    "transparent": false,
+    "subject": "Team standing together in the office",
+    "quality": "strong",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-warriors.webp",
+    "original": "/assets/nds-warriors-D4meJGq_.webp",
+    "width": 2880,
+    "height": 1012,
+    "transparent": false,
+    "subject": "Team portrait, most in navy NDS polo shirts, in front of grey curtains",
+    "quality": "strong",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-workshop-1.webp",
+    "original": "/assets/nds-workshop-1-BRldT9O5.webp",
+    "width": 600,
+    "height": 450,
+    "transparent": false,
+    "subject": "Group in a swimming pool (file name is misleading)",
+    "quality": "weak",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-workshop-2.webp",
+    "original": "/assets/nds-workshop-2-DZpDZ4p7.webp",
+    "width": 600,
+    "height": 450,
+    "transparent": false,
+    "subject": "Group in rafting gear on a river bank (file name is misleading)",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-workshop-3.webp",
+    "original": "/assets/nds-workshop-3-F7XHIqKd.webp",
+    "width": 480,
+    "height": 360,
+    "transparent": false,
+    "subject": "Hand holding a small green PCB with a Seeed Studio module",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/team/nds-workshop-4.webp",
+    "original": "/assets/nds-workshop-4-CXReuMrd.webp",
+    "width": 480,
+    "height": 216,
+    "transparent": false,
+    "subject": "Opened white device showing its green PCB, wired for programming",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/projects/project-cattle-wearable.webp",
+    "original": "/assets/project-cattle-wearable-COHmnrLD.webp",
+    "width": 646,
+    "height": 397,
+    "transparent": false,
+    "subject": "Real prototype: blue and red 3D-printed enclosure on a woven strap (BLE agriculture sensor)",
+    "quality": "usable",
+    "kind": "photo"
+  },
+  {
+    "file": "/images/projects/project-health-device.webp",
+    "original": "/assets/project-health-device-qdhGB0bp.webp",
+    "width": 817,
+    "height": 750,
+    "transparent": false,
+    "subject": "Illustrated cutaway handheld device with MCU board and glowing outline",
+    "quality": "weak",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/projects/remote.webp",
+    "original": "/assets/remote-BjBiuhtG.webp",
+    "width": 1536,
+    "height": 1024,
+    "transparent": false,
+    "subject": "Hand holding a white multi-button remote in a living room, wall switch behind (ESP-NOW remote)",
+    "quality": "strong",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/projects/rental.webp",
+    "original": "/assets/rental-BAqqMuAT.webp",
+    "width": 1019,
+    "height": 1293,
+    "transparent": false,
+    "subject": "White wall-mounted room sensor with baked-in icon labels and phone app",
+    "quality": "usable",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/projects/shade_control.webp",
+    "original": "/assets/shade_control-Bz9fRCLE.webp",
+    "width": 803,
+    "height": 1066,
+    "transparent": false,
+    "subject": "White controller with green terminal blocks and exposed board (RS485 shade controller); garbled small text",
+    "quality": "usable",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/projects/thermostats.webp",
+    "original": "/assets/thermostats-8gGSG0Vl.webp",
+    "width": 1536,
+    "height": 1024,
+    "transparent": false,
+    "subject": "Wall-mounted tablet thermostat showing 72 degrees; baked-in caption along the bottom edge",
+    "quality": "strong",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/misc/ui-ux-service-background.webp",
+    "original": "/assets/ui-ux-service-background-DUR8mh8H.webp",
+    "width": 1200,
+    "height": 800,
+    "transparent": false,
+    "subject": "Isometric UI/UX design illustration on light blue",
+    "quality": "weak",
+    "kind": "stock-looking"
+  },
+  {
+    "file": "/images/projects/zigbee_iii.webp",
+    "original": "/assets/zigbee_iii-CTKBHtXt.webp",
+    "width": 1367,
+    "height": 858,
+    "transparent": false,
+    "subject": "Router with bulbs, mesh lines, MQTT cloud and baked-in Zigbee/Tasmota text",
+    "quality": "weak",
+    "kind": "ai-looking"
+  },
+  {
+    "file": "/images/clients/client10.png",
+    "original": "/assets/Logos/client10.png",
+    "width": 398,
+    "height": 127,
+    "transparent": false,
+    "subject": "Modbus (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client11.png",
+    "original": "/assets/Logos/client11.png",
+    "width": 296,
+    "height": 170,
+    "transparent": false,
+    "subject": "CAN bus (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client13.png",
+    "original": "/assets/Logos/client13.png",
+    "width": 412,
+    "height": 122,
+    "transparent": false,
+    "subject": "OpenWrt (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client14.png",
+    "original": "/assets/Logos/client14.png",
+    "width": 225,
+    "height": 225,
+    "transparent": false,
+    "subject": "STM32 (ST) (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client15.png",
+    "original": "/assets/Logos/client15.png",
+    "width": 262,
+    "height": 192,
+    "transparent": false,
+    "subject": "Qt (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client16.webp",
+    "original": "/assets/Logos/client16.webp",
+    "width": 214,
+    "height": 192,
+    "transparent": true,
+    "subject": "MATLAB (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client17.png",
+    "original": "/assets/Logos/client17.png",
+    "width": 400,
+    "height": 400,
+    "transparent": true,
+    "subject": "KiCad (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client18.webp",
+    "original": "/assets/Logos/client18.webp",
+    "width": 288,
+    "height": 127,
+    "transparent": true,
+    "subject": "Infineon (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client19.webp",
+    "original": "/assets/Logos/client19.webp",
+    "width": 288,
+    "height": 73,
+    "transparent": true,
+    "subject": "MQTT (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client2.webp",
+    "original": "/assets/Logos/client2.webp",
+    "width": 288,
+    "height": 181,
+    "transparent": true,
+    "subject": "Microchip (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client20.webp",
+    "original": "/assets/Logos/client20.webp",
+    "width": 288,
+    "height": 149,
+    "transparent": true,
+    "subject": "Silicon Labs (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client21.png",
+    "original": "/assets/Logos/client21.png",
+    "width": 1600,
+    "height": 1000,
+    "transparent": true,
+    "subject": "SOLIDWORKS (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client22.webp",
+    "original": "/assets/Logos/client22.webp",
+    "width": 288,
+    "height": 107,
+    "transparent": true,
+    "subject": "Texas Instruments (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client23.webp",
+    "original": "/assets/Logos/client23.webp",
+    "width": 288,
+    "height": 58,
+    "transparent": true,
+    "subject": "Xilinx (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client24.png",
+    "original": "/assets/Logos/client24.png",
+    "width": 192,
+    "height": 262,
+    "transparent": false,
+    "subject": "Bluetooth (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client25.png",
+    "original": "/assets/Logos/client25.png",
+    "width": 360,
+    "height": 405,
+    "transparent": true,
+    "subject": "C (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client26.png",
+    "original": "/assets/Logos/client26.png",
+    "width": 267,
+    "height": 189,
+    "transparent": false,
+    "subject": "Java (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client27.webp",
+    "original": "/assets/Logos/client27.webp",
+    "width": 216,
+    "height": 192,
+    "transparent": false,
+    "subject": "React (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client29.webp",
+    "original": "/assets/Logos/client29.webp",
+    "width": 176,
+    "height": 193,
+    "transparent": true,
+    "subject": "Python (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client3.png",
+    "original": "/assets/Logos/client3.png",
+    "width": 744,
+    "height": 246,
+    "transparent": true,
+    "subject": "ARM (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client30.jpg",
+    "original": "/assets/Logos/client30.jpg",
+    "width": 866,
+    "height": 650,
+    "transparent": false,
+    "subject": "Node.js (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client31.webp",
+    "original": "/assets/Logos/client31.webp",
+    "width": 170,
+    "height": 191,
+    "transparent": true,
+    "subject": "C++ (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client32.webp",
+    "original": "/assets/Logos/client32.webp",
+    "width": 288,
+    "height": 144,
+    "transparent": false,
+    "subject": "MySQL (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client33.webp",
+    "original": "/assets/Logos/client33.webp",
+    "width": 288,
+    "height": 180,
+    "transparent": false,
+    "subject": "MongoDB (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client34.webp",
+    "original": "/assets/Logos/client34.webp",
+    "width": 174,
+    "height": 192,
+    "transparent": true,
+    "subject": "Linux (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client35.png",
+    "original": "/assets/Logos/client35.png",
+    "width": 1200,
+    "height": 546,
+    "transparent": false,
+    "subject": "Django (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client36.png",
+    "original": "/assets/Logos/client36.png",
+    "width": 186,
+    "height": 271,
+    "transparent": false,
+    "subject": "Flutter (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client4.webp",
+    "original": "/assets/Logos/client4.webp",
+    "width": 288,
+    "height": 162,
+    "transparent": true,
+    "subject": "AWS (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client5.png",
+    "original": "/assets/Logos/client5.png",
+    "width": 720,
+    "height": 490,
+    "transparent": true,
+    "subject": "Arduino (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client6.webp",
+    "original": "/assets/Logos/client6.webp",
+    "width": 288,
+    "height": 138,
+    "transparent": true,
+    "subject": "AVR (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client7.png",
+    "original": "/assets/Logos/client7.png",
+    "width": 410,
+    "height": 232,
+    "transparent": true,
+    "subject": "CMake (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/clients/client8.jpg",
+    "original": "/assets/Logos/client8.jpg",
+    "width": 411,
+    "height": 122,
+    "transparent": false,
+    "subject": "Doxygen (technology logo, not a client)",
+    "quality": "usable",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/brand/favicon.png",
+    "original": "/assets/Logos/favicon.png",
+    "width": 36,
+    "height": 57,
+    "transparent": true,
+    "subject": "NDS favicon, navy letter n",
+    "quality": "weak",
+    "kind": "logo"
+  },
+  {
+    "file": "/images/blog/CoverrImage-1776579538263.jpeg",
+    "original": "/uploads/blogs/CoverrImage-1776579538263.jpeg",
+    "width": 1024,
+    "height": 768,
+    "transparent": false,
+    "subject": "Lighting technician at a control desk and rack beside a stage (DMX512/Art-Net post cover)",
+    "quality": "usable",
+    "kind": "stock-looking"
+  },
+  {
+    "file": "/images/blog/p1-1776581457649.png",
+    "original": "/uploads/images/p1-1776581457649.png",
+    "width": 417,
+    "height": 313,
+    "transparent": false,
+    "subject": "Concert crowd under green lasers",
+    "quality": "weak",
+    "kind": "stock-looking"
+  },
+  {
+    "file": "/images/blog/p2-1776581491791.png",
+    "original": "/uploads/images/p2-1776581491791.png",
+    "width": 500,
+    "height": 375,
+    "transparent": false,
+    "subject": "Pair of XLR connectors on white",
+    "quality": "weak",
+    "kind": "stock-looking"
+  },
+  {
+    "file": "/images/blog/p3-1776581505202.png",
+    "original": "/uploads/images/p3-1776581505202.png",
+    "width": 487,
+    "height": 365,
+    "transparent": false,
+    "subject": "Network cables and lit switch ports",
+    "quality": "weak",
+    "kind": "stock-looking"
+  },
+  {
+    "file": "/images/blog/p4-1776581520681.png",
+    "original": "/uploads/images/p4-1776581520681.png",
+    "width": 381,
+    "height": 286,
+    "transparent": false,
+    "subject": "Studio mixing desk under blue and orange light",
+    "quality": "weak",
+    "kind": "stock-looking"
+  }
+]

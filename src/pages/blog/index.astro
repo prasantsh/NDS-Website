@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro';
+import { posts } from './_posts';
+const lead = 'Deep dives, lessons learned and project stories from the NDS engineering team, on IoT, embedded systems, wireless networks and the cloud.';
+---
+<Base title="Blog" description={lead}>
+  <header class="page-head wrap">
+    <h1>Insights from the lab</h1>
+    <p class="lead">{lead}</p>
+  </header>
+  <div class="wrap posts">
+    {posts.map((p, i) => (
+      <article>
+        {p.cover && <a class="cover" href={`/blog/${p.slug}`} tabindex="-1" aria-hidden="true"><img src={p.cover.src} width={p.cover.width} height={p.cover.height} alt="" loading={i ? 'lazy' : 'eager'} /></a>}
+        <div>
+          <h2><a href={`/blog/${p.slug}`}>{p.title}</a></h2>
+          <time class="muted small" datetime={p.iso}>{p.date}</time>
+          <p class="muted">{p.summary}</p>
+        </div>
+      </article>
+    ))}
+    {!posts.length && <p class="muted">No blog posts found.</p>}
+  </div>
+</Base>
+<style>
+  .posts { padding-bottom: var(--band); }
+  article { display: grid; gap: 1.5rem clamp(2rem, 5vw, 4.5rem); padding-block: clamp(2rem, 4vw, 3rem); border-top: 1px solid var(--line); }
+  @media (min-width: 800px) { article { grid-template-columns: 6fr 6fr; align-items: start; } }
+  .cover img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+  h2 { font-size: clamp(1.625rem, 1.35rem + 1vw, 2.25rem); }
+  h2 a { text-decoration: underline transparent; text-decoration-thickness: 1.5px; text-underline-offset: .2em; transition: text-decoration-color .15s; }
+  h2 a:hover { color: var(--navy); text-decoration-color: currentColor; }
+  time { display: block; margin-top: .9rem; }
+  article p { margin-top: 1.25rem; max-width: 34rem; }
+</style>

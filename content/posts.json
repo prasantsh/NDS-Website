@@ -1,0 +1,44 @@
+{
+  "_notes": [
+    "Relative /uploads/ paths (image and img src in contentHtml) resolve against https://api.nepaldigital.systems.",
+    "Content is live from the CMS API: GET https://api.nepaldigital.systems/api/blogs?status=published and /api/blogs/:slug.",
+    "author is the CMS value (an email address); byline is the name printed in the body."
+  ],
+  "page": {
+    "title": "Insights from the Lab",
+    "subtitle": "Deep dives, lessons learned and project stories from the NDS engineering team - on IoT, embedded systems, wireless networks and the cloud.",
+    "categories": [
+      "All",
+      "Digital Transformation",
+      "IoT & Connected Devices",
+      "Cloud",
+      "Software Development",
+      "General"
+    ],
+    "searchPlaceholder": "Search articles...",
+    "linkLabel": "Read Article",
+    "empty": "No blog posts found."
+  },
+  "posts": [
+    {
+      "id": 7,
+      "slug": "the-magic-behind-the-stage",
+      "route": "/blog/the-magic-behind-the-stage",
+      "title": "The Magic Behind the Stage:",
+      "excerpt": "The Spectacle: A Global Vision of Concert Lighting!! Have you ever watched a stadium concert and wondered how thousands of lasers, strobes, and spotlights synchronize perfectly ...",
+      "category": "General",
+      "tags": [],
+      "author": "riken@nepaldigital.systems",
+      "byline": "Riken Maharjan | Firmware Engineer, Nepal Digital Systems.",
+      "publishedAt": "2026-04-23T09:28:50.457Z",
+      "createdAt": "2026-04-19T06:17:58.085Z",
+      "updatedAt": "2026-12-28T10:11:07.473Z",
+      "image": "/uploads/blogs/CoverrImage-1776579538263.jpeg",
+      "imageUrl": "https://api.nepaldigital.systems/uploads/blogs/CoverrImage-1776579538263.jpeg",
+      "projectEntry": null,
+      "channels": [],
+      "relatedLinks": [],
+      "contentHtml": "<h1><strong>The Magic Behind the Stage: Decoding DMX512 and Art-Net</strong></h1><p>Author: Riken Maharjan | Firmware Engineer, Nepal Digital Systems.</p><h3><strong>Index</strong></h3><ul><li><p><em>The Spectacle: A Global Vision of Concert Lighting</em></p></li><li><p><em>The Foundation: What is DMX512?</em></p></li><li><p><em>Breaking Boundaries: The Art-Net Evolution</em></p></li><li><p><em>Why It Matters Today: Scalability and Modern Engineering</em></p></li></ul><h3><strong>The Spectacle: A Global Vision of Concert Lighting!!</strong></h3><img src=\"/uploads/images/p1-1776581457649.png\" alt=\"p1.png\" class=\"my-6 rounded-2xl border border-slate-200 blog-align-left\" /><p>Have you ever watched a stadium concert and wondered how thousands of lasers, strobes, and spotlights synchronize perfectly with the music? The secret behind the spectacle isn't magic; it's a powerful digital language called<a target=\"_blank\" rel=\"noopener noreferrer\" class=\"blog-inline-link\" href=\"https://en.wikipedia.org/wiki/DMX512\"> <u>DMX512</u></a>. Back then, every manufacturer made lights that only spoke their own special way. If you bought a spotlight from Brand A you had to get Brand A’s cables and control desk. It was really hard and expensive to mix brands together to make a great show.</p><p>In 1986 theater engineers decided they needed one language that all machines could understand. They created DMX512.</p><p>DMX is like a USB cable or Bluetooth for events. People like it because it gives them freedom and makes things simple. With DMX a DJ or theater tech can buy a strobe light from one company, a fog machine from another and a lighting desk from a company. They all work together easily.</p><h3><strong>The Foundation: What is DMX512?</strong></h3><img src=\"/uploads/images/p2-1776581491791.png\" alt=\"p2.png\" class=\"my-6 rounded-2xl border border-slate-200 blog-align-left\" /><p>DMX (Digital<a target=\"_blank\" rel=\"noopener noreferrer\" class=\"blog-inline-link\" href=\"https://en.wikipedia.org/wiki/Multiplexing\"> <u>Multiplex</u></a>) <em>[Usually referred to as DMX512, where the \"512\" represents the number of individual channels of data a single DMX cable can carry!]</em>.</p><p>is the universal standard for controlling live lighting and stage effects. Think of it as a master script that tells every fixture exactly what to do. A single standard DMX cable carries 512 individual channels of data, collectively known as a \"universe.\"</p><p>Each channel controls a specific parameter of a physical device. For instance, channel 1 might dictate overall brightness, channel 2 controls the intensity of the color red, and channel 3 triggers a fog machine. This precise, mathematical control allows creators to literally paint with light.</p><h3><strong>Breaking Boundaries: The Art-Net Evolution</strong></h3><img src=\"/uploads/images/p3-1776581505202.png\" alt=\"p3.png\" class=\"my-6 rounded-2xl border border-slate-200 blog-align-left\" /><p>As live productions grew to epic proportions, the physical limitations of standard DMX became clear. Wiring hundreds of heavy, specialized cables to control multiple 512-channel universes was a logistical nightmare.</p><p>This is where<a target=\"_blank\" rel=\"noopener noreferrer\" class=\"blog-inline-link\" href=\"https://en.wikipedia.org/wiki/Art-Net\"> <u>Art-Net</u></a> steps in. Art-Net is a communication protocol that takes the traditional DMX script and packages it into network<a target=\"_blank\" rel=\"noopener noreferrer\" class=\"blog-inline-link\" href=\"https://en.wikipedia.org/wiki/Network_packet\"> <u>data packets</u></a>. This ingenious translation allows the lighting commands to travel seamlessly over standard<a target=\"_blank\" rel=\"noopener noreferrer\" class=\"blog-inline-link\" href=\"https://en.wikipedia.org/wiki/Ethernet\"> <u>Ethernet</u></a> networks or even wireless<a target=\"_blank\" rel=\"noopener noreferrer\" class=\"blog-inline-link\" href=\"https://en.wikipedia.org/wiki/Wi-Fi\"> <u>Wi-Fi</u></a> systems.</p><h3><strong>Why Does It Matter Today?</strong></h3><img src=\"/uploads/images/p4-1776581520681.png\" alt=\"p4.png\" class=\"my-6 rounded-2xl border border-slate-200 blog-align-left\" /><p>By leveraging Art-Net, engineers completely bypass physical bottlenecks. Instead of running a separate, expensive DMX cord for every 512 channels, a single standard network cable can transmit tens of thousands of channels simultaneously. This massive scalability empowers theater technicians, architectural lighting designers, and concert producers to build the dynamic, immersive environments we expect today.</p><p>Understanding these protocols transforms how you see a live show, revealing the brilliant network engineering that quite literally lights up the room.</p>"
+    }
+  ]
+}

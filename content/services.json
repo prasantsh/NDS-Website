@@ -1,0 +1,776 @@
+{
+  "_notes": [
+    "services[].hero: the live site has no hero photo per service; it draws an SVG at runtime from eyebrow, accent, accentSoft and keywords.",
+    "icon values are lucide icon names.",
+    "orphanedPages: /services/ui-ux passes this data to a component that ignores it, so the live route shows \"Service not found\"."
+  ],
+  "page": {
+    "title": "What We Build",
+    "subtitle": "End-to-end engineering services from silicon to cloud. Every layer, in-house.",
+    "labels": {
+      "capabilities": "What we deliver",
+      "link": "Learn More"
+    },
+    "cta": {
+      "title": "Have a project in mind?",
+      "text": "Tell us what you are building and we will put the right team on it.",
+      "button": {
+        "label": "Talk to Our Engineers",
+        "to": "/contact"
+      }
+    }
+  },
+  "detailPage": {
+    "back": "Back to services",
+    "eyebrow": "Service Overview",
+    "whyHeading": "Why It Matters",
+    "capabilitiesHeading": "What We Deliver",
+    "cta": {
+      "eyebrow": "Build With NDS",
+      "title": "Need this service for your product?",
+      "text": "Talk to our team about scope, timelines, and the right engineering path for your project.",
+      "button": {
+        "label": "Start a Conversation",
+        "to": "/contact"
+      }
+    },
+    "notFound": {
+      "title": "Service not found",
+      "text": "The service page you requested does not exist.",
+      "button": "Back to Services"
+    }
+  },
+  "categories": [
+    {
+      "title": "Hardware Engineering",
+      "icon": "circuit-board",
+      "services": [
+        "hardware-pcb-design",
+        "power-electronics-design",
+        "low-power-design",
+        "enclosure-design",
+        "manufacturing-support"
+      ]
+    },
+    {
+      "title": "Firmware & Embedded",
+      "icon": "cpu",
+      "services": [
+        "firmware-engineering",
+        "embedded-linux",
+        "custom-embedded-systems",
+        "fintech-firmware-development",
+        "mechatronics-rd"
+      ]
+    },
+    {
+      "title": "Wireless & IoT",
+      "icon": "wifi",
+      "services": [
+        "wireless-technology-integration",
+        "iot-cloud-platform-integration",
+        "open-source-customization"
+      ]
+    },
+    {
+      "title": "Software Development",
+      "icon": "globe",
+      "services": [
+        "web-application-development",
+        "mobile-application-development",
+        "desktop-application-development"
+      ]
+    },
+    {
+      "title": "Delivery & Support",
+      "icon": "life-buoy",
+      "services": [
+        "commissioning-deployment",
+        "after-market-support"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "slug": "hardware-pcb-design",
+      "aliases": [],
+      "route": "/services/hardware-pcb-design",
+      "title": "Hardware & PCB Design",
+      "category": "Hardware Engineering",
+      "icon": "circuit-board",
+      "highlight": null,
+      "description": "From napkin sketch to production-ready PCB. We handle schematic capture, component selection, multi-layer PCB layout, design-for-manufacture review, and prototype bring-up across consumer, industrial, and ruggedized products.",
+      "intro": "We turn product ideas into manufacturable electronics. Customers work with one team that can move from architecture and schematic design to bring-up and production review without handoff gaps.",
+      "customerIntro": "If you need a reliable board ready for prototyping, certification, or scale-up, we design around your constraints from day one - cost, size, performance, thermals, compliance, and sourcing.",
+      "capabilities": [
+        "System architecture, component selection, and schematic capture",
+        "Multi-layer PCB layout for compact, high-reliability products",
+        "Prototype bring-up, debugging, and board revision support",
+        "DFM and BOM review before manufacturing handoff"
+      ],
+      "tags": [
+        "KiCad",
+        "Altium",
+        "Schematic Capture",
+        "PCB Layout",
+        "Prototyping",
+        "DFM"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Electronics Architecture",
+        "accent": "#76E4F7",
+        "accentSoft": "#DBF8FF",
+        "keywords": [
+          "Schematics",
+          "PCB Layout",
+          "Prototype"
+        ]
+      }
+    },
+    {
+      "slug": "firmware-engineering",
+      "aliases": [
+        "firmware"
+      ],
+      "route": "/services/firmware-engineering",
+      "title": "Firmware Engineering",
+      "category": "Firmware & Embedded",
+      "icon": "cpu",
+      "highlight": null,
+      "description": "Production-grade firmware for microcontrollers and SoCs. We write optimized, well-tested code across ARM Cortex-M, ESP32, and AVR platforms using FreeRTOS and Zephyr RTOS with a focus on reliability and maintainability.",
+      "intro": "We build firmware that keeps hardware dependable in the field. Our focus is deterministic performance, efficient resource usage, and codebases that can be maintained long after first release.",
+      "customerIntro": "For you, that means fewer field failures, cleaner hardware-software integration, and a firmware layer that is easier to extend as your product matures.",
+      "capabilities": [
+        "Bare-metal and RTOS-based firmware architecture",
+        "Driver development for sensors, radios, memory, and peripherals",
+        "Performance tuning, power optimization, and fault handling",
+        "Firmware testing, validation, and release support"
+      ],
+      "tags": [
+        "ARM Cortex-M",
+        "ESP32",
+        "AVR",
+        "FreeRTOS",
+        "Zephyr RTOS",
+        "Bare-Metal"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Embedded Software",
+        "accent": "#F8C15C",
+        "accentSoft": "#FFF1CE",
+        "keywords": [
+          "RTOS",
+          "Drivers",
+          "Optimization"
+        ]
+      }
+    },
+    {
+      "slug": "wireless-technology-integration",
+      "aliases": [
+        "iot",
+        "IoT"
+      ],
+      "route": "/services/wireless-technology-integration",
+      "title": "Wireless Technology Integration",
+      "category": "Wireless & IoT",
+      "icon": "wifi",
+      "highlight": "Our Differentiator",
+      "description": "Our core differentiator. We have production deployments across every major wireless IoT protocol, from BLE peripherals to Matter fabric management and Thread border routers.",
+      "intro": "Wireless is where many connected products fail in practice. We design and integrate the radio stack, provisioning flows, and network behavior needed for dependable real-world deployment.",
+      "customerIntro": "You get help selecting the right protocol for range, power, throughput, and ecosystem fit - then a team that can actually implement and validate it on your hardware.",
+      "capabilities": [
+        "BLE, WiFi, Zigbee, Thread, Matter, and cellular IoT integration",
+        "Provisioning, pairing, commissioning, and network reliability flows",
+        "Gateway and border-router integration for multi-device systems",
+        "Protocol debugging and field-performance optimization"
+      ],
+      "tags": [
+        "BLE",
+        "Matter",
+        "Thread",
+        "Zigbee",
+        "WiFi",
+        "Cellular IoT",
+        "Satellite"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Connected Devices",
+        "accent": "#7CE7C3",
+        "accentSoft": "#DFFBF2",
+        "keywords": [
+          "BLE",
+          "Matter",
+          "Zigbee"
+        ]
+      }
+    },
+    {
+      "slug": "iot-cloud-platform-integration",
+      "aliases": [
+        "backend"
+      ],
+      "route": "/services/iot-cloud-platform-integration",
+      "title": "IoT Cloud & Platform Integration",
+      "category": "Wireless & IoT",
+      "icon": "cloud",
+      "highlight": null,
+      "description": "We build the full cloud pipeline behind your connected device: MQTT infrastructure, AWS IoT Core integration, dashboards, OTA servers, and device management APIs.",
+      "intro": "Connected hardware needs a cloud layer that is secure, observable, and operationally sound. We build the backend systems that turn raw device traffic into usable product infrastructure.",
+      "customerIntro": "You get a complete path from device to dashboard - including provisioning, telemetry, alerting, OTA workflows, and APIs your internal teams or end users can actually use.",
+      "capabilities": [
+        "MQTT and API architecture for connected products",
+        "AWS IoT, ThingsBoard, and custom device-management backends",
+        "OTA update pipelines and fleet administration tools",
+        "Cloud dashboards, alerting, and integration endpoints"
+      ],
+      "tags": [
+        "AWS IoT",
+        "ThingsBoard",
+        "MQTT",
+        "OTA",
+        "Device Management",
+        "REST API"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Cloud Systems",
+        "accent": "#95B8FF",
+        "accentSoft": "#E0EAFF",
+        "keywords": [
+          "MQTT",
+          "OTA",
+          "Dashboards"
+        ]
+      }
+    },
+    {
+      "slug": "custom-embedded-systems",
+      "aliases": [],
+      "route": "/services/custom-embedded-systems",
+      "title": "Custom Embedded Systems",
+      "category": "Firmware & Embedded",
+      "icon": "server",
+      "highlight": null,
+      "description": "End-to-end embedded product development from concept to manufacturing-ready design, including industrial protocols such as Modbus, RS485, and CAN.",
+      "intro": "We build complete embedded systems when the problem is bigger than a board or a firmware image. That includes electronics, communication interfaces, system logic, and deployment context.",
+      "customerIntro": "If you work in industrial, energy, or infrastructure environments, this means one engineering partner who understands both the embedded core and the system it must integrate with.",
+      "capabilities": [
+        "Embedded architecture from concept through production readiness",
+        "Industrial communication protocol support and integration",
+        "Device control, sensing, and edge-processing implementation",
+        "System validation for harsh or operationally demanding environments"
+      ],
+      "tags": [
+        "Modbus",
+        "RS485",
+        "CAN",
+        "Industrial IoT",
+        "Full Product Development"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Industrial Control",
+        "accent": "#FF9D7A",
+        "accentSoft": "#FFE5DB",
+        "keywords": [
+          "CAN",
+          "RS485",
+          "Field Logic"
+        ]
+      }
+    },
+    {
+      "slug": "fintech-firmware-development",
+      "aliases": [],
+      "route": "/services/fintech-firmware-development",
+      "title": "FinTech Firmware Development",
+      "category": "Firmware & Embedded",
+      "icon": "credit-card",
+      "highlight": null,
+      "description": "Firmware and embedded software for payment hardware and FinTech devices, including PoS firmware, payment protocols, EMV integration, and secure peripheral support.",
+      "intro": "Payment devices demand reliable firmware, strict protocol handling, and disciplined security practices. We build the embedded software layer for card-present payment hardware and supporting devices.",
+      "customerIntro": "You benefit from a team that understands how to integrate readers, PIN pads, printers, and transaction flows - without treating payment firmware like generic embedded work.",
+      "capabilities": [
+        "PoS terminal firmware and peripheral integration",
+        "ISO 8583 and EMV-related communication flows",
+        "Card reader, PIN pad, and printer driver support",
+        "Secure embedded software aligned with payment-device constraints"
+      ],
+      "tags": [
+        "PoS Terminals",
+        "ISO 8583",
+        "EMV",
+        "Card Readers",
+        "Thermal Printers",
+        "PCI-DSS"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Payment Devices",
+        "accent": "#A78BFA",
+        "accentSoft": "#EDE9FE",
+        "keywords": [
+          "EMV",
+          "PoS",
+          "Secure I/O"
+        ]
+      }
+    },
+    {
+      "slug": "embedded-linux",
+      "aliases": [],
+      "route": "/services/embedded-linux",
+      "title": "Embedded Linux",
+      "category": "Firmware & Embedded",
+      "icon": "terminal",
+      "highlight": null,
+      "description": "Custom Linux for embedded hardware. We build BSPs with Yocto and Buildroot, write Linux kernel drivers, configure OpenWrt, and deliver hardened OS images.",
+      "intro": "When your product needs Linux, you need more than an image that boots. We build maintainable embedded Linux platforms tuned for product performance, updateability, and security.",
+      "customerIntro": "You get tailored operating system images, board support, and deployment workflows that fit your hardware - rather than forcing your product requirements around an off-the-shelf stack.",
+      "capabilities": [
+        "Yocto, Buildroot, and OpenWrt based platform development",
+        "Board support packages and kernel driver integration",
+        "Boot optimization, security hardening, and OTA readiness",
+        "Production image maintenance and deployment support"
+      ],
+      "tags": [
+        "Yocto",
+        "Buildroot",
+        "OpenWrt",
+        "BSP",
+        "Kernel Drivers",
+        "Security Hardening"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "System Platforms",
+        "accent": "#61D0FF",
+        "accentSoft": "#D7F2FF",
+        "keywords": [
+          "Yocto",
+          "Drivers",
+          "BSP"
+        ]
+      }
+    },
+    {
+      "slug": "mechatronics-rd",
+      "aliases": [],
+      "route": "/services/mechatronics-rd",
+      "title": "Mechatronics R&D",
+      "category": "Firmware & Embedded",
+      "icon": "wrench",
+      "highlight": null,
+      "description": "R&D at the intersection of mechanics, electronics, and software, from motor control and sensor fusion to actuator integration and closed-loop systems.",
+      "intro": "Some products only work when mechanics, electronics, and software are designed together. We prototype and iterate mechatronic systems where control behavior matters as much as hardware choice.",
+      "customerIntro": "This is the right service for you when you need experimental development, proof-of-concept work, or product engineering for robotics, automation, or smart electromechanical devices.",
+      "capabilities": [
+        "Servo, stepper, and actuator control-system development",
+        "Sensor integration and closed-loop control logic",
+        "Prototype iteration for robotics and automation concepts",
+        "Cross-disciplinary debugging across mechanical and electrical domains"
+      ],
+      "tags": [
+        "Motion Control",
+        "Servo & Stepper",
+        "Sensors",
+        "Actuators",
+        "Robotics"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Motion Systems",
+        "accent": "#34D399",
+        "accentSoft": "#D1FAE5",
+        "keywords": [
+          "Actuators",
+          "Sensors",
+          "Control"
+        ]
+      }
+    },
+    {
+      "slug": "power-electronics-design",
+      "aliases": [],
+      "route": "/services/power-electronics-design",
+      "title": "Power Electronics Design",
+      "category": "Hardware Engineering",
+      "icon": "battery-charging",
+      "highlight": null,
+      "description": "Power system design for products that demand efficiency and reliability, including SMPS, MPPT, BMS, DC-DC conversion, and EV charging hardware.",
+      "intro": "Power is a core system, not a side circuit. We design power electronics for products that need stable operation, thermal control, and efficient energy handling under real load conditions.",
+      "customerIntro": "You will want this service when your power architecture directly affects safety, efficiency, battery life, charging behavior, or product reliability in the field.",
+      "capabilities": [
+        "Switch-mode power and conversion-stage design",
+        "Battery management and charging subsystem development",
+        "Solar, EV, and energy-oriented hardware support",
+        "Thermal, efficiency, and manufacturability review"
+      ],
+      "tags": [
+        "SMPS",
+        "MPPT",
+        "BMS",
+        "DC-DC Converters",
+        "EV Charging",
+        "Solar"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Energy Systems",
+        "accent": "#F59E0B",
+        "accentSoft": "#FEF3C7",
+        "keywords": [
+          "BMS",
+          "DC-DC",
+          "Charging"
+        ]
+      }
+    },
+    {
+      "slug": "manufacturing-support",
+      "aliases": [],
+      "route": "/services/manufacturing-support",
+      "title": "Manufacturing Support",
+      "category": "Hardware Engineering",
+      "icon": "factory",
+      "highlight": null,
+      "description": "We support clients through production transition with DFM reviews, BOM preparation, factory liaison, and functional test-jig development.",
+      "intro": "A design is not finished when the prototype works. We help bridge the gap between engineering and manufacturing so products can move into repeatable production with fewer surprises.",
+      "customerIntro": "You get practical support around documentation, BOM quality, production files, test strategy, and factory coordination - so your launch risk is reduced before volume starts.",
+      "capabilities": [
+        "DFM review and manufacturing-file preparation",
+        "BOM cleanup, sourcing support, and revision control",
+        "Functional test-jig design for production quality checks",
+        "Factory communication and production handoff support"
+      ],
+      "tags": [
+        "DFM Review",
+        "BOM Management",
+        "Gerber Files",
+        "Factory Liaison",
+        "Test Jigs"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Production Readiness",
+        "accent": "#FB7185",
+        "accentSoft": "#FFE1E7",
+        "keywords": [
+          "DFM",
+          "BOM",
+          "Test Jigs"
+        ]
+      }
+    },
+    {
+      "slug": "enclosure-design",
+      "aliases": [],
+      "route": "/services/enclosure-design",
+      "title": "Enclosure Design",
+      "category": "Hardware Engineering",
+      "icon": "box",
+      "highlight": null,
+      "description": "Mechanical enclosures designed around your electronics, from 3D-printed prototypes to injection-moulded housings with thermal and sealing constraints in mind.",
+      "intro": "The enclosure defines how customers experience the product and how the electronics survive outside the lab. We design housings that work with the internals instead of fighting them.",
+      "customerIntro": "You get enclosure concepts that account for assembly, cable routing, thermal behavior, ingress protection, and the transition from prototype to production tooling.",
+      "capabilities": [
+        "Industrial and functional enclosure concept development",
+        "Mechanical integration around PCB, wiring, and thermal needs",
+        "Prototype-ready models for 3D printing and fit checks",
+        "Design preparation for injection moulding and production"
+      ],
+      "tags": [
+        "SolidWorks",
+        "Fusion 360",
+        "3D Printing",
+        "Injection Moulding",
+        "IP Ratings"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Mechanical Design",
+        "accent": "#2DD4BF",
+        "accentSoft": "#CCFBF1",
+        "keywords": [
+          "3D Models",
+          "IP Rating",
+          "Tooling"
+        ]
+      }
+    },
+    {
+      "slug": "open-source-customization",
+      "aliases": [],
+      "route": "/services/open-source-customization",
+      "title": "Open Source Customization",
+      "category": "Wireless & IoT",
+      "icon": "zap",
+      "highlight": "Niche Specialization",
+      "description": "We fork and customize open-source firmware platforms such as Tasmota, WLED, and ESPHome for OEM clients with custom drivers, backend integrations, and private build pipelines.",
+      "intro": "Sometimes the fastest route is not greenfield development. We customize proven open-source embedded platforms when that gives customers a faster and more economical path to market.",
+      "customerIntro": "You get the benefit of existing ecosystems without being boxed in by their defaults. We adapt the codebase to match your hardware, branding, cloud stack, and product behaviour.",
+      "capabilities": [
+        "Platform customization for Tasmota, WLED, and ESPHome",
+        "Custom hardware-driver and board-support additions",
+        "Cloud, API, and OEM-specific feature integration",
+        "Private build and release workflows for maintainable distribution"
+      ],
+      "tags": [
+        "Tasmota",
+        "WLED",
+        "ESPHome",
+        "Custom Drivers",
+        "Private Builds",
+        "OEM"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "OEM Adaptation",
+        "accent": "#F472B6",
+        "accentSoft": "#FCE7F3",
+        "keywords": [
+          "ESPHome",
+          "Tasmota",
+          "Private Builds"
+        ]
+      }
+    },
+    {
+      "slug": "low-power-design",
+      "aliases": [],
+      "route": "/services/low-power-design",
+      "title": "Low Power Design",
+      "category": "Hardware Engineering",
+      "icon": "battery",
+      "highlight": null,
+      "description": "Designing for years of battery life through system-level power analysis, sleep-mode strategy, duty-cycle optimization, and energy harvesting techniques.",
+      "intro": "Battery life is rarely solved by one firmware trick. We approach low-power design at the system level across hardware selection, radio behavior, sensing cadence, and software state management.",
+      "customerIntro": "This is the right fit if you need your product to last months or years in the field without frequent maintenance, charging, or battery replacement.",
+      "capabilities": [
+        "System-level current-budget and duty-cycle analysis",
+        "Sleep-mode strategy across MCU, radios, and peripherals",
+        "Protocol and telemetry optimization for battery longevity",
+        "Design support for energy harvesting and remote deployments"
+      ],
+      "tags": [
+        "Ultra-Low Power",
+        "Duty Cycling",
+        "Sleep Modes",
+        "Energy Harvesting",
+        "LoRa",
+        "NB-IoT"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Battery Strategy",
+        "accent": "#A3E635",
+        "accentSoft": "#ECFCCB",
+        "keywords": [
+          "Sleep Modes",
+          "LoRa",
+          "Longevity"
+        ]
+      }
+    },
+    {
+      "slug": "web-application-development",
+      "aliases": [
+        "web-dev"
+      ],
+      "route": "/services/web-application-development",
+      "title": "Web Application Development",
+      "category": "Software Development",
+      "icon": "globe",
+      "highlight": null,
+      "description": "Web interfaces and dashboards built as first-class companions to embedded hardware, including device portals, sensor dashboards, and customer-facing web applications.",
+      "intro": "We build web applications that make connected products usable. That includes internal tools, dashboards, customer portals, and real-time interfaces built around device data.",
+      "customerIntro": "You get web experiences that are not disconnected from your product backend or hardware reality. The UI, data model, and workflows are designed together.",
+      "capabilities": [
+        "Customer portals, admin tools, and device dashboards",
+        "Real-time data views and operational web interfaces",
+        "Frontend and backend implementation for product workflows",
+        "Responsive builds that support field, office, and customer use"
+      ],
+      "tags": [
+        "React",
+        "Next.js",
+        "Node.js",
+        "REST API",
+        "IoT Dashboards",
+        "Real-Time"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Customer Platforms",
+        "accent": "#60A5FA",
+        "accentSoft": "#DBEAFE",
+        "keywords": [
+          "React",
+          "Dashboards",
+          "Realtime"
+        ]
+      }
+    },
+    {
+      "slug": "mobile-application-development",
+      "aliases": [
+        "app-dev"
+      ],
+      "route": "/services/mobile-application-development",
+      "title": "Mobile Application Development",
+      "category": "Software Development",
+      "icon": "smartphone",
+      "highlight": null,
+      "description": "Mobile apps that talk to hardware fluently. We build iOS and Android apps with deep experience in BLE pairing, WiFi provisioning, OTA UI flows, and real-time connected-device data.",
+      "intro": "We build mobile applications for products that live in the real world, not just on screens. That means pairing flows, provisioning, device state visibility, alerts, and ongoing fleet interaction.",
+      "customerIntro": "You get mobile apps that are genuinely usable for your end users - while still handling the edge cases that connected hardware introduces during onboarding and everyday operation.",
+      "capabilities": [
+        "Cross-platform iOS and Android app development",
+        "BLE pairing, provisioning, and device-control flows",
+        "OTA update and device-status user experiences",
+        "App-store ready delivery with maintainable release pipelines"
+      ],
+      "tags": [
+        "iOS",
+        "Android",
+        "React Native",
+        "BLE",
+        "WiFi Provisioning",
+        "Push Notifications"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Connected Mobile",
+        "accent": "#22C55E",
+        "accentSoft": "#DCFCE7",
+        "keywords": [
+          "iOS",
+          "Android",
+          "Provisioning"
+        ]
+      }
+    },
+    {
+      "slug": "desktop-application-development",
+      "aliases": [],
+      "route": "/services/desktop-application-development",
+      "title": "Desktop Application Development",
+      "category": "Software Development",
+      "icon": "monitor",
+      "highlight": null,
+      "description": "Desktop tools built for engineers, technicians, and operators, including configuration software, firmware flashers, production tools, and diagnostics apps.",
+      "intro": "Some workflows still belong on desktop, especially in factories, labs, and operational environments. We build desktop applications for control, diagnostics, and technical product workflows.",
+      "customerIntro": "This service is a great fit when you need internal tools or user-facing software that communicates directly with hardware over USB, serial, or local networks.",
+      "capabilities": [
+        "Cross-platform desktop tools for configuration and diagnostics",
+        "Firmware flashing, production testing, and support utilities",
+        "Native communication with serial, USB, and networked devices",
+        "Operator-focused interfaces for technical workflows"
+      ],
+      "tags": [
+        "Qt",
+        "Electron",
+        "C++",
+        "Python",
+        "Cross-Platform",
+        "Serial/USB"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Operator Tools",
+        "accent": "#38BDF8",
+        "accentSoft": "#E0F2FE",
+        "keywords": [
+          "Qt",
+          "Electron",
+          "Diagnostics"
+        ]
+      }
+    },
+    {
+      "slug": "commissioning-deployment",
+      "aliases": [],
+      "route": "/services/commissioning-deployment",
+      "title": "Commissioning & Deployment",
+      "category": "Delivery & Support",
+      "icon": "rocket",
+      "highlight": null,
+      "description": "We see projects through to go-live with on-site commissioning, integration testing, deployment validation, staff training, and formal handover.",
+      "intro": "Shipping hardware or software is not the same as delivering a working deployment. We support the final integration, validation, and rollout steps required for operational handover.",
+      "customerIntro": "You get practical deployment support from engineers who understand your full product stack and can resolve real-world integration issues right there during commissioning.",
+      "capabilities": [
+        "On-site or staged commissioning support",
+        "Integration validation across device, network, and cloud layers",
+        "Deployment testing, issue triage, and operational readiness checks",
+        "Team training and structured handover documentation"
+      ],
+      "tags": [
+        "On-Site Setup",
+        "Network Integration",
+        "System Testing",
+        "Handover",
+        "Training"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Go-Live Support",
+        "accent": "#F97316",
+        "accentSoft": "#FFEDD5",
+        "keywords": [
+          "Setup",
+          "Testing",
+          "Handover"
+        ]
+      }
+    },
+    {
+      "slug": "after-market-support",
+      "aliases": [],
+      "route": "/services/after-market-support",
+      "title": "After Market Support",
+      "category": "Delivery & Support",
+      "icon": "life-buoy",
+      "highlight": null,
+      "description": "Structured after-market support covering firmware updates, bug-fix releases, remote diagnostics, hardware revision support, and long-term SLA engagement.",
+      "intro": "Products need support after launch if they are going to stay reliable and secure. We help customers maintain deployed fleets and evolve products after initial delivery.",
+      "customerIntro": "You get a support partner who can handle firmware revisions, remote issue investigation, update planning, and the practical maintenance needs of your live deployments.",
+      "capabilities": [
+        "Post-launch firmware and software maintenance",
+        "Remote diagnostics and issue investigation support",
+        "Update planning for deployed devices and hardware revisions",
+        "Long-term service models for ongoing product stability"
+      ],
+      "tags": [
+        "Firmware Updates",
+        "Bug Fixes",
+        "Remote Diagnostics",
+        "SLA",
+        "Long-Term Support"
+      ],
+      "hero": {
+        "generated": true,
+        "eyebrow": "Lifecycle Support",
+        "accent": "#818CF8",
+        "accentSoft": "#E0E7FF",
+        "keywords": [
+          "Updates",
+          "Diagnostics",
+          "SLA"
+        ]
+      }
+    }
+  ],
+  "orphanedPages": [
+    {
+      "slug": "ui-ux",
+      "route": "/services/ui-ux",
+      "title": "Interaction Design",
+      "longDescription": "We create user-centered designs that blend aesthetics with functionality to deliver intuitive and engaging digital experiences.\n\nFrom initial concept to final interface, our design process is driven by a deep understanding of user behavior and expectations. We craft seamless journeys that not only look visually appealing but also feel natural and effortless to use.\n\nWhether it’s a simple interface or a complex product ecosystem, we design experiences that are consistent, accessible, and aligned with your brand-combining modern design principles with thoughtful interaction patterns.\n\nOur approach goes beyond visuals. We focus on usability, clarity, and continuous improvement, ensuring every interaction adds value and every design decision enhances the overall user experience.",
+      "image": "/assets/ui-ux-service-background-DUR8mh8H.webp"
+    }
+  ]
+}

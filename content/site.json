@@ -1,0 +1,760 @@
+{
+  "_notes": [
+    "WhatsApp href is verbatim; it lacks the 977 country code.",
+    "There are no testimonials on the site.",
+    "/products redirects to / and has no content.",
+    "Values under icon are lucide icon names."
+  ],
+  "company": {
+    "name": "Nepal Digital Systems",
+    "legalName": "Nepal Digital Systems Pvt. Ltd.",
+    "abbreviation": "NDS",
+    "founded": "2018",
+    "url": "https://nepaldigital.systems",
+    "tagline": "IoT & embedded engineering firm serving global clients since 2018",
+    "description": "We are a hardware and software engineering firm building connected products for global clients since 2018.",
+    "documentTitle": "Nepal Digital Systems",
+    "metaDescription": null,
+    "logo": "/assets/nds-logo-CxAQI4VM.png",
+    "logoAlt": "NDS Logo",
+    "favicon": "/assets/Logos/favicon.png"
+  },
+  "nav": {
+    "links": [
+      {
+        "label": "Services",
+        "to": "/services"
+      },
+      {
+        "label": "Projects",
+        "to": "/projects"
+      },
+      {
+        "label": "Careers",
+        "to": "/careers"
+      },
+      {
+        "label": "About",
+        "to": "/about"
+      },
+      {
+        "label": "Blog",
+        "to": "/blog"
+      }
+    ],
+    "cta": {
+      "label": "Get In Touch",
+      "to": "/contact"
+    }
+  },
+  "contact": {
+    "email": "email@nepaldigital.systems",
+    "emailSubject": "Inquiry from Website",
+    "emailBody": "Hello Nepal Digital Systems team,",
+    "phones": [
+      {
+        "dial": "+977015911134",
+        "display": "+977 01-5911134"
+      },
+      {
+        "dial": "+9779851280029",
+        "display": "+977 9851280029"
+      }
+    ],
+    "address": [
+      "Patandhoka Road, Lalitpur - 10,",
+      "Pulchowk, Kathmandu, Nepal"
+    ],
+    "whatsapp": {
+      "label": "Chat with us",
+      "href": "https://wa.me/9851280029"
+    },
+    "mapEmbed": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3533.147266611856!2d85.31734857442271!3d27.681842926617854!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19822d8d1595%3A0x449540c978c37a06!2sNepal%20Digital%20Systems%20Pvt.%20Ltd.!5e0!3m2!1sen!2snp!4v1774629721308!5m2!1sen!2snp",
+    "socials": [
+      {
+        "name": "LinkedIn",
+        "href": "https://www.linkedin.com/company/nepal-digital-systems/"
+      },
+      {
+        "name": "TikTok",
+        "href": "https://www.tiktok.com/@nepaldigitalsystems"
+      },
+      {
+        "name": "YouTube",
+        "href": "https://www.youtube.com/@nepaldigitalsystems"
+      },
+      {
+        "name": "Facebook",
+        "href": "https://www.facebook.com/nepaldigitalsystems/"
+      },
+      {
+        "name": "Instagram",
+        "href": "https://www.instagram.com/nepaldigitalsystems/"
+      }
+    ]
+  },
+  "footer": {
+    "links": [
+      {
+        "label": "Policies",
+        "to": "/policies"
+      },
+      {
+        "label": "Terms & Conditions",
+        "to": "/terms"
+      }
+    ],
+    "copyright": "All rights reserved © 2026 Nepal Digital Systems"
+  },
+  "home": {
+    "sectionOrder": [
+      "hero",
+      "capabilities",
+      "clients",
+      "services",
+      "highlights",
+      "whyNds",
+      "technologies",
+      "cta",
+      "team"
+    ],
+    "hero": {
+      "titleLines": [
+        "Building the Future of",
+        "Connected Devices"
+      ],
+      "subtitle": "IoT & embedded engineering firm serving global clients since 2018",
+      "buttons": [
+        {
+          "label": "Talk to Us",
+          "to": "/contact"
+        },
+        {
+          "label": "Explore Our Work",
+          "to": "/projects"
+        }
+      ],
+      "scrollHint": "Scroll to Explore"
+    },
+    "capabilities": [
+      {
+        "label": "Hardware Engineering",
+        "subtitle": null,
+        "icon": "circuit-board"
+      },
+      {
+        "label": "Firmware Engineering",
+        "subtitle": null,
+        "icon": "cpu"
+      },
+      {
+        "label": "Wireless Mesh Networks",
+        "subtitle": "BLE · Matter · Thread · Zigbee",
+        "icon": "network"
+      },
+      {
+        "label": "IoT Cloud & Infrastructure",
+        "subtitle": null,
+        "icon": "cloud"
+      },
+      {
+        "label": "Mobile & Web Apps",
+        "subtitle": null,
+        "icon": "smartphone"
+      },
+      {
+        "label": "Manufacturing",
+        "subtitle": null,
+        "icon": "factory"
+      }
+    ],
+    "clients": {
+      "title": "Successful Companies Trust Us",
+      "subtitle": "Trusted by innovative companies worldwide to deliver reliable and scalable solutions.",
+      "items": [
+        {
+          "name": "Ezlo Innovation",
+          "logo": "/assets/company-logos/ezlo-innovation.png",
+          "url": "https://www.ezlo.com/"
+        },
+        {
+          "name": "Hypnotik LLC",
+          "logo": "/assets/company-logos/hypnotik.png",
+          "url": "https://hypnotik.io"
+        },
+        {
+          "name": "Epal Technologies",
+          "logo": "/assets/company-logos/epal-new.png",
+          "url": "https://epal-tech.com/"
+        },
+        {
+          "name": "Sol Shades Global",
+          "logo": "/assets/company-logos/sol-new.png",
+          "url": "https://solshades.global/"
+        },
+        {
+          "name": "Canary Health",
+          "logo": "/assets/company-logos/canary.png",
+          "url": "https://canaryhealthtech.com/"
+        },
+        {
+          "name": "SMAHO GmbH",
+          "logo": "/assets/company-logos/smaho.png",
+          "url": "https://smaho.com/",
+          "logoFilter": "invert(1) brightness(0.15)"
+        },
+        {
+          "name": "Shikha Tech",
+          "logo": "/assets/company-logos/shikha.png",
+          "url": "https://www.shikhatech.com.np/"
+        },
+        {
+          "name": "Agrobotics Nepal",
+          "logo": "/assets/company-logos/agrobotix.png",
+          "url": "https://www.agrobotics.com.np/"
+        },
+        {
+          "name": "eDesign Global",
+          "logo": "/assets/company-logos/e-design.png",
+          "url": "https://edesign.global/"
+        }
+      ]
+    },
+    "services": {
+      "title": "Services",
+      "subtitle": "End-to-end engineering from silicon to cloud. Every layer, in-house.",
+      "link": {
+        "label": "View full service details",
+        "to": "/services"
+      },
+      "source": "services.json categories"
+    },
+    "highlights": {
+      "title": "Project Highlights",
+      "subtitle": "A selection of flagship work that showcases the depth of what the NDS team delivers.",
+      "listLabel": "What we delivered",
+      "items": [
+        {
+          "title": "EzloPi Platform",
+          "client": "Ezlo Innovation",
+          "intro": "Open-source ESP32-based IoT development platform with cloud backend and visual automation engine.",
+          "tags": [
+            "ESP32",
+            "FreeRTOS",
+            "MiOS Cloud",
+            "MQTT",
+            "OTA"
+          ],
+          "highlights": [
+            "ESP32 firmware with MeshBot automation engine",
+            "REST & WebSocket API backend on MiOS Cloud",
+            "OTA update infrastructure and developer documentation portal"
+          ],
+          "icon": "cpu"
+        },
+        {
+          "title": "Matter-over-Thread Lighting Ecosystem",
+          "client": "Smart Lighting Client",
+          "intro": "End-to-end Matter/Thread lighting product from luminaire firmware to gateway to companion app - built in-house.",
+          "tags": [
+            "Matter",
+            "Thread",
+            "ESP32-H2",
+            "ESP32-S3",
+            "WebSocket",
+            "iOS",
+            "Android"
+          ],
+          "highlights": [
+            "ESP32-H2 RGBTW luminaire firmware with full Matter/Thread stack",
+            "ESP32-S3 Thread Border Router gateway with local WebSocket API",
+            "Companion iOS & Android app for control, scenes, scheduling, and OTA"
+          ],
+          "icon": "lightbulb"
+        },
+        {
+          "title": "BLE Mesh Lighting Ecosystem",
+          "client": "Smart Lighting Client",
+          "intro": "Complete BLE Mesh lighting ecosystem developed largely from scratch - mesh nodes, gateway, and mobile app.",
+          "tags": [
+            "BLE Mesh",
+            "ESP32-S3",
+            "ESP32-C3",
+            "ESP-IDF",
+            "Mesh Provisioning",
+            "OTA"
+          ],
+          "highlights": [
+            "Custom BLE Mesh firmware from scratch: provisioning, group addressing, and light control models",
+            "ESP32-S3 gateway bridging BLE Mesh to WiFi with a local control API",
+            "Full OTA update pipeline across all mesh nodes via the gateway"
+          ],
+          "icon": "radio"
+        },
+        {
+          "title": "10-Channel RS485 Shade Controller",
+          "client": "Smart Home Automation Client",
+          "intro": "Two-tier multi-MCU architecture controlling 10 RS485 shade motors over a local REST & WebSocket API.",
+          "tags": [
+            "ESP32-S3",
+            "STM32 Cortex-M4",
+            "RS485",
+            "SPI",
+            "Ethernet",
+            "WiFi",
+            "OTA"
+          ],
+          "highlights": [
+            "ESP32-S3 hosting REST API and WebSocket server with WiFi & Ethernet support",
+            "2× STM32 Cortex-M4 controllers each driving 5 motors via dedicated hardware UART over RS485",
+            "OTA orchestration for both ESP32-S3 and both STM32 firmwares over SPI"
+          ],
+          "icon": "layers"
+        },
+        {
+          "title": "Rental Space Intelligence Sensor",
+          "client": "Short-Term Rental Client",
+          "intro": "All-in-one sensing device for short-term rentals detecting air quality, noise, vaping, and occupancy.",
+          "tags": [
+            "ESP32-S3",
+            "ESP-IDF",
+            "60GHz Radar",
+            "UWB",
+            "PM2.5/AQI",
+            "CO2",
+            "Microphone Array"
+          ],
+          "highlights": [
+            "PM1.0/2.5/5.0/10 particulate matter, CO2, temperature & humidity monitoring",
+            "60 GHz mmWave radar for presence detection and headcount; UWB for per-zone occupancy density",
+            "Microphone array with audio signature analysis for noise, vape, and marijuana detection"
+          ],
+          "icon": "wind"
+        },
+        {
+          "title": "Smart EV Charging Plug",
+          "client": "EV Infrastructure Client",
+          "intro": "Customized Tasmota-based smart plug with AWS IoT Core backend handling all charging control logic.",
+          "tags": [
+            "Tasmota",
+            "ESP8266",
+            "AWS IoT Core",
+            "MQTT",
+            "WiFi",
+            "Custom Firmware"
+          ],
+          "highlights": [
+            "Customized Tasmota firmware for reliable WiFi connectivity and responsive remote switching",
+            "Charging control, scheduling, and business logic implemented as AWS IoT Core cloud services",
+            "Companion mobile app providing the end-user interface for charge management"
+          ],
+          "icon": "zap"
+        }
+      ],
+      "link": {
+        "label": "View All Case Studies",
+        "to": "/projects"
+      }
+    },
+    "whyNds": {
+      "title": "Why NDS?",
+      "subtitle": "Three reasons engineering teams choose us for their connected product work.",
+      "reasons": [
+        {
+          "title": "One Team, Every Layer",
+          "text": "You work with one team from schematic to cloud to mobile app. No handoffs between separate hardware, firmware, and software agencies - which means fewer gaps, faster decisions, and a product that actually integrates.",
+          "items": [
+            "Hardware Design",
+            "Firmware",
+            "Cloud Backend",
+            "Mobile & Web Apps"
+          ]
+        },
+        {
+          "title": "Deep Protocol Expertise",
+          "text": "Wireless is where most IoT projects fail in practice. We have production deployments across every major protocol - so when your product hits a real-world edge case, you are working with a team that has already solved it.",
+          "items": [
+            "Matter",
+            "Thread",
+            "Zigbee",
+            "BLE 5.x",
+            "WiFi",
+            "Cellular IoT",
+            "Modbus",
+            "RS485",
+            "CAN",
+            "MQTT",
+            "OTA"
+          ]
+        },
+        {
+          "title": "Proven Track Record",
+          "text": "From startups to established hardware companies across the USA, Germany, Nepal, and beyond - your product is in experienced hands."
+        }
+      ]
+    },
+    "technologies": {
+      "title": "Technologies",
+      "subtitle": "Powered by industry-leading tools and technologies.",
+      "items": [
+        {
+          "name": "Microchip",
+          "logo": "/assets/Logos/client2.webp",
+          "url": "https://www.microchip.com/"
+        },
+        {
+          "name": "ARM",
+          "logo": "/assets/Logos/client3.png",
+          "url": "https://www.arm.com/"
+        },
+        {
+          "name": "AWS",
+          "logo": "/assets/Logos/client4.webp",
+          "url": "https://aws.amazon.com/"
+        },
+        {
+          "name": "Arduino",
+          "logo": "/assets/Logos/client5.png",
+          "url": "https://www.arduino.cc/"
+        },
+        {
+          "name": "AVR",
+          "logo": "/assets/Logos/client6.webp",
+          "url": "https://en.wikipedia.org/wiki/AVR_microcontrollers"
+        },
+        {
+          "name": "CMake",
+          "logo": "/assets/Logos/client7.png",
+          "url": "https://cmake.org/"
+        },
+        {
+          "name": "Doxygen",
+          "logo": "/assets/Logos/client8.jpg",
+          "url": "https://www.doxygen.nl/"
+        },
+        {
+          "name": "Modbus",
+          "logo": "/assets/Logos/client10.png",
+          "url": "https://en.wikipedia.org/wiki/Modbus"
+        },
+        {
+          "name": "CAN bus",
+          "logo": "/assets/Logos/client11.png",
+          "url": "https://en.wikipedia.org/wiki/CAN_bus"
+        },
+        {
+          "name": "OpenWrt",
+          "logo": "/assets/Logos/client13.png",
+          "url": "https://openwrt.org/"
+        },
+        {
+          "name": "ST",
+          "logo": "/assets/Logos/client14.png",
+          "url": "https://www.st.com/"
+        },
+        {
+          "name": "Qt",
+          "logo": "/assets/Logos/client15.png",
+          "url": "https://www.qt.io/product/qt6"
+        },
+        {
+          "name": "Matlab",
+          "logo": "/assets/Logos/client16.webp",
+          "url": "https://www.mathworks.com/products/matlab.html"
+        },
+        {
+          "name": "KiCad",
+          "logo": "/assets/Logos/client17.png",
+          "url": "https://www.kicad.org/"
+        },
+        {
+          "name": "Infineon",
+          "logo": "/assets/Logos/client18.webp",
+          "url": "https://www.infineon.com/"
+        },
+        {
+          "name": "MQTT",
+          "logo": "/assets/Logos/client19.webp",
+          "url": "https://mqtt.org/"
+        },
+        {
+          "name": "Silicon Labs",
+          "logo": "/assets/Logos/client20.webp",
+          "url": "https://www.silabs.com/"
+        },
+        {
+          "name": "Solidworks",
+          "logo": "/assets/Logos/client21.png",
+          "url": "https://www.solidworks.com/"
+        },
+        {
+          "name": "TI",
+          "logo": "/assets/Logos/client22.webp",
+          "url": "https://www.ti.com/"
+        },
+        {
+          "name": "Xilinx",
+          "logo": "/assets/Logos/client23.webp",
+          "url": "https://www.xilinx.com/support/download.html"
+        },
+        {
+          "name": "Bluetooth",
+          "logo": "/assets/Logos/client24.png",
+          "url": "https://www.bluetooth.com/"
+        },
+        {
+          "name": "C",
+          "logo": "/assets/Logos/client25.png",
+          "url": "https://en.wikipedia.org/wiki/C_(programming_language)"
+        },
+        {
+          "name": "Java",
+          "logo": "/assets/Logos/client26.png",
+          "url": "https://www.java.com/en/"
+        },
+        {
+          "name": "React",
+          "logo": "/assets/Logos/client27.webp",
+          "url": "https://react.dev/"
+        },
+        {
+          "name": "Python",
+          "logo": "/assets/Logos/client29.webp",
+          "url": "https://www.python.org/"
+        },
+        {
+          "name": "NodeJS",
+          "logo": "/assets/Logos/client30.jpg",
+          "url": "https://nodejs.org/en"
+        },
+        {
+          "name": "C++",
+          "logo": "/assets/Logos/client31.webp",
+          "url": "https://cplusplus.com/"
+        },
+        {
+          "name": "MySQL",
+          "logo": "/assets/Logos/client32.webp",
+          "url": "https://www.mysql.com/"
+        },
+        {
+          "name": "MongoDB",
+          "logo": "/assets/Logos/client33.webp",
+          "url": "https://www.mongodb.com/"
+        },
+        {
+          "name": "Linux",
+          "logo": "/assets/Logos/client34.webp",
+          "url": "https://www.linux.org/"
+        },
+        {
+          "name": "Django",
+          "logo": "/assets/Logos/client35.png",
+          "url": "https://www.djangoproject.com/"
+        },
+        {
+          "name": "Flutter",
+          "logo": "/assets/Logos/client36.png",
+          "url": "https://flutter.dev/"
+        }
+      ]
+    },
+    "cta": {
+      "titleLines": [
+        "From Hardware",
+        "To Software"
+      ],
+      "subtitle": "We’re ready when you are.",
+      "buttons": [
+        {
+          "label": "Book a Free Consultation",
+          "to": "/contact"
+        },
+        {
+          "label": "Career Opportunities",
+          "to": "/careers"
+        }
+      ]
+    },
+    "team": {
+      "title": "The Team",
+      "image": "/assets/nds-warriors-D4meJGq_.webp",
+      "imageAlt": "The NDS team"
+    }
+  },
+  "stats": [
+    {
+      "value": "Since 2018",
+      "label": "In Operation"
+    },
+    {
+      "value": "6+",
+      "label": "Countries Served"
+    },
+    {
+      "value": "50+",
+      "label": "Products Shipped"
+    },
+    {
+      "value": "20+",
+      "label": "Engineers"
+    }
+  ],
+  "testimonials": [],
+  "contactPage": {
+    "titleLines": [
+      "Big Ideas",
+      "start with a simple hello"
+    ],
+    "heading": "Get In Touch",
+    "socialHeading": "Follow Us",
+    "formTitle": "Send a Message",
+    "formBackground": "/assets/background-tabs-frCc0OXb.webp",
+    "fields": [
+      {
+        "name": "name",
+        "label": "Your Name",
+        "type": "text",
+        "placeholder": "Jane Doe",
+        "required": true
+      },
+      {
+        "name": "email",
+        "label": "Email Address",
+        "type": "email",
+        "placeholder": "jane@example.com",
+        "required": true
+      },
+      {
+        "name": "message",
+        "label": "Message",
+        "type": "textarea",
+        "placeholder": "How can we help you?",
+        "required": true
+      }
+    ],
+    "submitLabel": "Submit",
+    "success": "Your message has been sent successfully!",
+    "error": "An error occurred. Please try again."
+  },
+  "careersPage": {
+    "title": "Join Our Team",
+    "subtitle": "Currently Open Positions",
+    "heroImage": "/assets/careers-hero-Djoc4m2Q.webp",
+    "heroImageAlt": "Working at Rikendai",
+    "cardBackground": "/assets/career-card-background-t94alXJu.png",
+    "filters": {
+      "location": [
+        "All Types",
+        "Remote",
+        "Hybrid",
+        "On-Site"
+      ],
+      "workType": [
+        "All Types",
+        "Full Time",
+        "Part Time"
+      ]
+    },
+    "searchPlaceholder": "Search Positions...",
+    "empty": "No open positions found.",
+    "error": "Could not load job listings. Please try again later.",
+    "generalApplication": {
+      "title": "Drop Your Resume Here",
+      "text": "Don't see a role that fits? Send us your resume anyway - we'll reach out when the right position opens up.",
+      "to": "/apply"
+    }
+  },
+  "applyPage": {
+    "fields": [
+      {
+        "name": "name",
+        "label": "Full Name",
+        "type": "text",
+        "placeholder": "Jane Doe",
+        "required": true
+      },
+      {
+        "name": "email",
+        "label": "Email Address",
+        "type": "email",
+        "placeholder": "jane@example.com",
+        "required": true
+      },
+      {
+        "name": "phone",
+        "label": "Phone Number",
+        "type": "tel",
+        "placeholder": "+977 98XXXXXXXX",
+        "required": false
+      },
+      {
+        "name": "roleChoice",
+        "label": "Preferred Role",
+        "type": "select",
+        "placeholder": "Select a role",
+        "otherOption": "Other / general application",
+        "otherPlaceholder": "Which role are you interested in? e.g. Full Stack Developer",
+        "required": true
+      },
+      {
+        "name": "resume",
+        "label": "Resume / CV",
+        "type": "file",
+        "prompt": "Click to upload (Optional)",
+        "hint": "PDF or DOCX",
+        "required": false
+      },
+      {
+        "name": "coverLetter",
+        "label": "Cover Letter",
+        "type": "richtext",
+        "placeholder": "Tell us why you're a great fit…",
+        "required": false
+      }
+    ],
+    "note": "Note: Preference will be given to the candidates who will submit a cover letter as well.",
+    "submitLabel": "Submit Application",
+    "success": "Application submitted successfully! We'll be in touch."
+  },
+  "forms": {
+    "contact": {
+      "method": "POST",
+      "endpoint": "https://api.nepaldigital.systems/api/contact",
+      "encoding": "application/json",
+      "fields": [
+        "name",
+        "email",
+        "message",
+        "subject"
+      ],
+      "fixedValues": {
+        "subject": "General Inquiry"
+      }
+    },
+    "apply": {
+      "method": "POST",
+      "endpoint": "https://api.nepaldigital.systems/api/apply",
+      "encoding": "multipart/form-data",
+      "fields": [
+        "jobId",
+        "preferredRole",
+        "name",
+        "email",
+        "phone",
+        "coverLetter",
+        "resume"
+      ],
+      "rules": [
+        "jobId is sent only when an open job is chosen; preferredRole only when \"Other / general application\" is chosen (max 120 characters)",
+        "coverLetter is HTML from a rich-text editor",
+        "resume is optional, PDF or DOCX, up to 5MB",
+        "phone, if given, must be at least 7 characters"
+      ]
+    },
+    "jobs": {
+      "list": "GET https://api.nepaldigital.systems/api/jobs?limit=50 (optional type, employmentType, search)",
+      "detail": "GET https://api.nepaldigital.systems/api/jobs/:id"
+    }
+  }
+}

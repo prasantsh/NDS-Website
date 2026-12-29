@@ -1,0 +1,22 @@
+---
+/** Dev-only. /studio shows every model; /studio?slug=x fills the window with one on a transparent page. */
+import '../styles/global.css';
+---
+<html><head><meta charset="utf-8" /><title>studio</title></head><body style="background:transparent"><div id="out"></div>
+<script>
+  import { showModel, slugs } from '../three/viewer';
+  import { startScene } from '../three/scene';
+  const one = new URLSearchParams(location.search).get('slug'), only = new URLSearchParams(location.search).get('only')?.split(',');
+  const out = document.getElementById('out')!;
+  const isScene = new URLSearchParams(location.search).has('scene');
+  if (isScene) {
+    const c = document.createElement('canvas'); c.style.cssText = 'display:block;width:100vw;height:100vh'; out.append(c);
+    startScene(c, { still: true });
+  } else if (!one) { document.body.style.background = '#fff'; out.style.cssText = 'display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:16px'; }
+  for (const s of isScene ? [] : one ? [one] : slugs.filter((s) => !only || only.includes(s))) {
+    const f = document.createElement('figure'), c = document.createElement('canvas');
+    c.style.cssText = one ? 'width:100vw;height:100vh' : 'width:100%;aspect-ratio:4/3;background:#f1f3f7;border-radius:6px';
+    f.append(c); if (!one) f.append(s); out.append(f);
+    showModel(c, s, { drag: false }).catch((e) => { f.append(' ERROR ' + e.message); });
+  }
+</script></body></html>
