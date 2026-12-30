@@ -1,10 +1,11 @@
 import * as THREE from 'three';
-import { createStage } from './stage';
+import { createStage, type Stage } from './stage';
 /** Each file in ./models exports a function that builds one product as a group (any scale: it is fitted here). */
 const models = import.meta.glob<{ default: () => THREE.Group }>('./models/*.ts');
 export const slugs = Object.keys(models).map((k) => k.slice(9, -3));
 
-export async function showModel(canvas: HTMLCanvasElement, slug: string, { drag = true } = {}) {
+/** Builds a product, scaled to fill a 4:3 frame. */
+export async function fitModel(slug: string) {
   const load = models[`./models/${slug}.ts`];
   if (!load) throw new Error(`No 3D model for ${slug}`);
   await (document as any).fonts?.load('560 40px "Mona Sans Variable"').catch(() => {});
@@ -27,11 +28,23 @@ export async function showModel(canvas: HTMLCanvasElement, slug: string, { drag 
   });
   const reach = Math.max((hi.x - lo.x) / 2 / 0.74, (hi.y - lo.y) / 2 / 0.74);
   holder.scale.setScalar(k0 / reach);
-  const stage = createStage(canvas, { drag, distance: 9.4, floor: -(size.y / 2) * holder.scale.y - 0.01 });
+  return { subject, holder, floor: -(size.y / 2) * holder.scale.y - 0.01, x: (hi.x + lo.x) / 2 / reach, y: (hi.y + lo.y) / 2 / reach };
+}
+
+/** Points a stage's camera and floor at a fitted product. */
+export function frameModel({ camera, ground }: Stage, { floor, x, y }: Awaited<ReturnType<typeof fitModel>>) {
   // Slide the camera so the product's visible outline, not its bounding box, is centred.
   const half = 9.4 * Math.tan((12 * Math.PI) / 180);
-  stage.camera.position.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(stage.camera.quaternion), ((hi.x + lo.x) / 2 / reach) * half * (4 / 3));
-  stage.camera.position.addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(stage.camera.quaternion), ((hi.y + lo.y) / 2 / reach) * half - 0.05);
+  camera.position.set(1, 0.82, 1).normalize().multiplyScalar(9.4);
+  camera.position.addScaledVector(new THREE.Vector3(1, 0, 0).applyQuaternion(camera.quaternion), x * half * (4 / 3));
+  camera.position.addScaledVector(new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion), y * half - 0.05);
+  if (ground) ground.position.y = floor;
+}
+
+export async function showModel(canvas: HTMLCanvasElement, slug: string, { drag = true } = {}) {
+  const model = await fitModel(slug), { subject, holder } = model;
+  const stage = createStage(canvas, { drag });
+  frameModel(stage, model);
   stage.root.add(holder);
   // Optional gentle motion: a model may set userData.tick(t). Used on project pages only.
   const move = subject.userData.tick as ((t: number) => void) | undefined;

@@ -37,12 +37,25 @@ const team = image('/assets/nds-warriors-D4meJGq_.webp');
       <h2>The people doing the work</h2>
       <div>
         <p class="lead">You talk directly to the engineers who design the board, write the firmware and ship the app, so fewer things get lost between agencies.</p>
-        <dl>{site.stats.slice(1).map((s: any) => <div><dt>{sentence(s.label)}</dt><dd>{s.value}</dd></div>)}</dl>
+        <dl class="stats">{site.stats.slice(1).map((s: any) => <div><dt>{sentence(s.label)}</dt><dd>{s.value}</dd></div>)}</dl>
         <a class="link" href="/about">Meet the team</a>
       </div>
     </div>
   </section>
 </Base>
+<script>
+  // The figures rise in one after another, once, when they are first scrolled to.
+  const stats = document.querySelector<HTMLElement>('.stats')!;
+  if (document.documentElement.classList.contains('motion') && stats.getBoundingClientRect().top > innerHeight) {
+    stats.style.opacity = '0';
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect(); stats.style.opacity = '';
+      [...stats.children].forEach((el, i) => el.animate([{ opacity: 0, transform: 'translateY(18px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 600, delay: i * 90, easing: 'cubic-bezier(.2, .8, .2, 1)', fill: 'backwards' }));
+    }, { threshold: 0.4 }).observe(stats);
+  }
+</script>
 <style>
   .clients { padding-block: clamp(3.5rem, 6vw, 5.5rem); }
   .clients h2 { font-size: 1.0625rem; font-stretch: 100%; letter-spacing: 0; color: var(--slate); font-weight: 500; }

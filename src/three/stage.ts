@@ -5,6 +5,9 @@ export interface Stage {
   scene: THREE.Scene; camera: THREE.PerspectiveCamera; renderer: THREE.WebGLRenderer;
   /** Rotates with drag. Put the subject in here. */
   root: THREE.Group;
+  ground?: THREE.Mesh;
+  /** Ease to an angle, optionally starting from another. */
+  turn: (to: number, from?: number) => void;
   /** Called before each drawn frame. Return true to ask for another frame. */
   tick: (fn: (t: number, dt: number) => boolean | void) => void;
   draw: () => void;
@@ -40,8 +43,9 @@ export function createStage(canvas: HTMLCanvasElement, opts: { drag?: boolean; d
 
   const root = new THREE.Group();
   scene.add(root);
+  let ground: THREE.Mesh | undefined;
   if (shadow) {
-    const ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ color: '#182746', opacity: 0.16 }));
+    ground = new THREE.Mesh(new THREE.PlaneGeometry(30, 30), new THREE.ShadowMaterial({ color: '#182746', opacity: 0.16 }));
     ground.rotation.x = -Math.PI / 2; ground.position.y = floor; ground.receiveShadow = true;
     scene.add(ground);
   }
@@ -68,7 +72,10 @@ export function createStage(canvas: HTMLCanvasElement, opts: { drag?: boolean; d
     const { clientWidth: w, clientHeight: h } = canvas;
     if (!w || !h) return;
     renderer.setSize(w, h, false);
-    camera.aspect = w / h; camera.updateProjectionMatrix();
+    camera.aspect = w / h;
+    // Frames narrower than 4:3 widen the lens, so the product is never cropped at the sides
+    camera.fov = 2 * Math.atan(Math.tan((12 * Math.PI) / 180) * Math.max(4 / 3 / camera.aspect, 1)) * (180 / Math.PI);
+    camera.updateProjectionMatrix();
     draw();
   };
   new ResizeObserver(fit).observe(canvas);
@@ -88,5 +95,6 @@ export function createStage(canvas: HTMLCanvasElement, opts: { drag?: boolean; d
     const end = () => { held = false; toPitch = 0; canvas.style.cursor = 'grab'; draw(); };
     canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
   }
-  return { scene, camera, renderer, root, draw, tick: (f) => { ticks.push(f); } };
+  const turn = (to: number, from?: number) => { toYaw = to; if (from !== undefined) yaw = from; draw(); };
+  return { scene, camera, renderer, root, ground, turn, draw, tick: (f) => { ticks.push(f); } };
 }

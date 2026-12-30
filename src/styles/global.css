@@ -70,7 +70,7 @@ p { text-wrap: pretty; }
   display: inline-flex; align-items: center; justify-content: center; min-height: 50px;
   padding: 0.7rem 1.5rem; border: 1.5px solid var(--navy); border-radius: var(--radius);
   background: var(--navy); color: #fff; font: inherit; font-size: 1rem; font-weight: 560; line-height: 1.2;
-  text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s;
+  text-decoration: none; cursor: pointer; transition: background-color .15s, color .15s, border-color .15s, transform .2s cubic-bezier(.2, .8, .2, 1);
 }
 .btn:hover { background: var(--navy-deep); border-color: var(--navy-deep); }
 .btn-quiet { background: transparent; color: var(--navy); border-color: #b8c2d6; }
@@ -80,6 +80,16 @@ p { text-wrap: pretty; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2.25rem; }
 .link { color: var(--navy); font-weight: 560; text-decoration: underline; text-decoration-color: #b1bfd9; text-decoration-thickness: 1.5px; text-underline-offset: 0.3em; }
 .link:hover { text-decoration-color: var(--navy); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .btn:active { transform: scale(.965); transition-duration: .15s, .15s, .15s, .06s; }
+
+  /* Page changes: a short cross-fade, with a project's product carried from its card to its page (switched on in Base.astro) */
+  ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .28s; }
+  ::view-transition-group(product) { animation-duration: .5s; animation-timing-function: cubic-bezier(.3, .7, .1, 1); }
+  /* Match by height: the card is 4:3, the project page wider, and the product is centred in both */
+  ::view-transition-old(product), ::view-transition-new(product) { height: 100%; width: auto; inset-inline: auto; left: 50%; translate: -50%; animation-duration: .3s; }
+}
 
 /* Long text: blog posts, policies, job descriptions */
 .prose { max-width: 42rem; color: #34415a; }

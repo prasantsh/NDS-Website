@@ -1,25 +1,27 @@
 ---
-/** Product render. `live` swaps in the 3D model, which people can drag to turn. Renders come from `npm run renders`. */
+/** Product render: it turns with the pointer on cards. `live` swaps in the 3D model, which people can drag to turn. Renders come from `npm run renders`. */
 interface Props { slug: string; live?: boolean; alt?: string }
 const { slug, live = false, alt = '' } = Astro.props;
 ---
-<div class:list={['product', { live }]} data-model={live ? slug : undefined}>
-  <img src={`/images/models/${slug}.webp`} width="1200" height="900" alt={alt} loading={live ? 'eager' : 'lazy'} />
+<div class:list={['product', { live }]} data-model={live ? slug : undefined} data-turn={live ? undefined : slug}>
+  <img src={`/images/models/${slug}.webp`} width="1200" height="900" alt={alt} loading={live ? 'eager' : 'lazy'} decoding={live ? 'sync' : 'async'} />
   {live && <p class="small muted">Drag to turn it</p>}
 </div>
 <script>
   import { canWebGL } from '../lib/webgl';
+  import '../lib/turn';
   document.querySelectorAll<HTMLElement>('.product[data-model]').forEach((el) => {
     if (!canWebGL()) return;
     const c = document.createElement('canvas');
     c.setAttribute('aria-hidden', 'true');
     el.append(c);
-    import('../three/viewer').then(({ showModel }) => showModel(c, el.dataset.model!)).then(() => el.classList.add('on')).catch(() => c.remove());
+    // Let the page transition finish first, so building the model cannot make it stutter.
+    Promise.resolve((window as any).arriving).then(() => import('../three/viewer')).then(({ showModel }) => showModel(c, el.dataset.model!)).then(() => el.classList.add('on')).catch(() => c.remove());
   });
 </script>
 <style>
   .product { position: relative; aspect-ratio: 4 / 3; }
-  .live { aspect-ratio: 16 / 9; max-height: min(620px, 72svh); width: 100%; }
+  .live { view-transition-name: product; aspect-ratio: 16 / 9; max-height: min(620px, 72svh); width: 100%; }
   @media (max-width: 700px) { .live { aspect-ratio: 4 / 3; } }
   p { position: absolute; bottom: .25rem; left: 0; right: 0; text-align: center; visibility: hidden; pointer-events: none; }
   .on p { visibility: visible; }
